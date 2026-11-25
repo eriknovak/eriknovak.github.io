@@ -20,6 +20,44 @@ const CONFERENCE_PAPERS: PublicationProps[] = [
     pdf: "https://www.ohdsi-europe.org/images/symposium-2026/posters/34_abstract.pdf",
   },
   {
+    id: "biomedical-relation-extraction-2026",
+    authors: "N. Shpanko, E. Calcina, E. Novak",
+    title: "Biomedical Relation Extraction: What Lies Between the Entities?",
+    url: "https://aile3.ijs.si/dunja/SiKDD2026/Papers/IS_2026_paper__112.pdf",
+    reference:
+      "Proceedings of the Slovenian Conference on Data Mining and Data Warehouses (SiKDD 2026)",
+    location: "Ljubljana",
+    year: 2026,
+    keywords: ["relation extraction", "biomedical", "GLiNER", "NLP"],
+    pdf: "https://aile3.ijs.si/dunja/SiKDD2026/Papers/IS_2026_paper__112.pdf",
+  },
+  {
+    id: "gliner-label-descriptions-2026",
+    authors: "A. Sittar, E. Novak, E. Calcina",
+    title:
+      "The Effect of Label Only vs. Label Plus Description: Comparing GLiNER1 and GLiNER2 for Clinical Entity Recognition Across Five Languages",
+    url: "https://aile3.ijs.si/dunja/SiKDD2026/Papers/IS_2026_paper__114.pdf",
+    reference:
+      "Proceedings of the Slovenian Conference on Data Mining and Data Warehouses (SiKDD 2026)",
+    location: "Ljubljana",
+    year: 2026,
+    keywords: ["NER", "clinical NLP", "multilingual", "GLiNER"],
+    pdf: "https://aile3.ijs.si/dunja/SiKDD2026/Papers/IS_2026_paper__114.pdf",
+  },
+  {
+    id: "gliner-data-efficiency-2026",
+    authors: "N. Kokalj, E. Calcina, A. Sittar, E. Novak",
+    title:
+      "Data Efficiency of GLiNER: A Multilingual and Multi-Scale Learning Curve Study",
+    url: "https://aile3.ijs.si/dunja/SiKDD2026/Papers/IS_2026_paper__118.pdf",
+    reference:
+      "Proceedings of the Slovenian Conference on Data Mining and Data Warehouses (SiKDD 2026)",
+    location: "Ljubljana",
+    year: 2026,
+    keywords: ["NER", "clinical NLP", "learning curves", "GLiNER"],
+    pdf: "https://aile3.ijs.si/dunja/SiKDD2026/Papers/IS_2026_paper__118.pdf",
+  },
+  {
     id: "semantic-prompting-ner-2025",
     authors: "E. Calcina, E. Novak, D. Mladenić",
     title:

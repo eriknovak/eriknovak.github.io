@@ -57,6 +57,12 @@ const SOURCES = {
   // Conference papers
   "ohdsi-prepare-poster-2026":
     "https://www.ohdsi-europe.org/images/symposium-2026/posters/34_abstract.pdf",
+  "biomedical-relation-extraction-2026":
+    "https://aile3.ijs.si/dunja/SiKDD2026/Papers/IS_2026_paper__112.pdf",
+  "gliner-label-descriptions-2026":
+    "https://aile3.ijs.si/dunja/SiKDD2026/Papers/IS_2026_paper__114.pdf",
+  "gliner-data-efficiency-2026":
+    "https://aile3.ijs.si/dunja/SiKDD2026/Papers/IS_2026_paper__118.pdf",
   "ohdsi-llm-pipeline-poster-2025":
     "https://drive.google.com/uc?export=download&id=1wxwuozyh-mYFTWSJFvVXwC0HihzSdPeK",
   "semantic-prompting-ner-2025":
