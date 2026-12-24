@@ -60,8 +60,8 @@ export interface ProjectProps {
   type: string;
   /** CORDIS project ID (EU-funded projects only). */
   cordis?: string;
-  /** SICRIS project ID (Slovenian research projects). */
-  sicris?: string;
+  /** SICRIS project reference (Slovenian research projects). */
+  sicris?: string | { id: string; code: string };
   startDate: string;
   endDate: string;
   description?: string[];
