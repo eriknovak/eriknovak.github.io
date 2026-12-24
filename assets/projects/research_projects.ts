@@ -4,6 +4,7 @@ const RESEARCH_PROJECTS: ProjectProps[] = [
   {
     title: "SLM4IE",
     type: "ARIS Postdoctoral",
+    sicris: { id: "24346", code: "Z2-70067 (B)" },
     startDate: "Mar 2026",
     endDate: "Present",
     description: [

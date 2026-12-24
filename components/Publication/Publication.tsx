@@ -104,11 +104,6 @@ export default function Publication(props: Props) {
         ))}
       <div>
         <div className={styles.title}>
-          {selected && (
-            <span className={styles.selectedBadge}>
-              {tt("selected", "Selected")}
-            </span>
-          )}
           {url ? (
             <a
               href={url}

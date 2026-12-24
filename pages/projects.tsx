@@ -69,6 +69,8 @@ function matchesQuery(p: ProjectProps, query: string) {
       p.title,
       p.type,
       p.cordis,
+      typeof p.sicris === "string" ? p.sicris : p.sicris?.id,
+      typeof p.sicris === "string" ? undefined : p.sicris?.code,
       p.startDate,
       p.endDate,
       ...(p.description ?? []),

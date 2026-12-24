@@ -56,6 +56,7 @@ export default function Project(props: Props) {
     startDate,
     endDate,
     cordis,
+    sicris,
     description,
     contribution,
     links,
@@ -106,6 +107,18 @@ export default function Project(props: Props) {
                 rel="noopener noreferrer"
               >
                 CORDIS {cordis}
+              </a>
+            </div>
+          )}
+          {sicris && (
+            <div className={styles.cordisRow}>
+              <a
+                className={styles.link}
+                href={`https://cris.cobiss.net/ecris/si/sl/project/${typeof sicris === "string" ? sicris : sicris.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                SICRIS {typeof sicris === "string" ? sicris : sicris.code}
               </a>
             </div>
           )}
