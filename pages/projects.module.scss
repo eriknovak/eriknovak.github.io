@@ -32,24 +32,34 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--ed-bg);
+  background: transparent;
   padding-top: 12px;
   margin-bottom: 24px;
+  transition: background-color 0.2s ease;
+}
+
+.controlsBarStuck {
+  background: color-mix(in srgb, var(--ed-bg) 92%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 .searchBar {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--ed-input);
-  border: 1px solid var(--ed-rule);
-  border-radius: 5px;
-  padding: 9px 13px;
+  background: color-mix(in srgb, var(--ed-input) 78%, transparent);
+  backdrop-filter: blur(4px);
+  border: 1px solid color-mix(in srgb, var(--ed-fg) 22%, transparent);
+  border-radius: 6px;
+  padding: 10px 14px;
   margin-bottom: 14px;
-  transition: border-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 
   &:focus-within {
     border-color: var(--ed-accent);
+    background: var(--ed-input);
   }
 }
 
@@ -57,7 +67,7 @@
   width: 15px;
   height: 15px;
   flex: none;
-  color: var(--ed-muted);
+  color: color-mix(in srgb, var(--ed-fg) 62%, transparent);
 }
 
 .searchInput {
@@ -74,7 +84,7 @@
   appearance: none;
 
   &::placeholder {
-    color: var(--ed-muted);
+    color: color-mix(in srgb, var(--ed-fg) 56%, transparent);
   }
 
   &::-webkit-search-cancel-button {
@@ -100,7 +110,7 @@
   display: flex;
   gap: 18px;
   align-items: center;
-  border-bottom: 1px solid var(--ed-rule);
+  border-bottom: 1px solid color-mix(in srgb, var(--ed-fg) 16%, transparent);
   padding-bottom: 10px;
   flex-wrap: wrap;
 }
@@ -112,7 +122,7 @@
   cursor: pointer;
   font-family: var(--ed-sans);
   font-size: 14px;
-  color: var(--ed-muted);
+  color: color-mix(in srgb, var(--ed-fg) 72%, transparent);
   border-bottom: 2px solid transparent;
   margin-bottom: -11px;
   transition: color 0.15s ease;

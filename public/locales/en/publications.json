@@ -19,7 +19,7 @@
   "pdf": "PDF",
   "openPaper": "Open paper",
   "selected": "Selected",
-  "searchPlaceholder": "Search by title, author, venue or abstract",
+  "searchPlaceholder": "Search by title, author, venue, keyword or abstract",
   "searchLabel": "Search publications",
   "searchClear": "Clear search",
   "noResults": "No publications match",

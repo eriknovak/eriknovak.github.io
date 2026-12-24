@@ -1,8 +1,16 @@
+.band {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  background: var(--ed-footer-bg);
+  border-top: 1px solid var(--ed-rule);
+}
+
 .container {
   width: 100%;
   max-width: 820px;
   margin: 0 auto;
-  padding: 0 28px 40px;
+  padding: 24px 28px 36px;
   font-family: var(--ed-sans);
 }
 
@@ -12,8 +20,6 @@
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  padding-top: 22px;
-  border-top: 1px solid var(--ed-rule);
 }
 
 .affiliation {

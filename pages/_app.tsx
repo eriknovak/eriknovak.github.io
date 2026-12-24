@@ -11,13 +11,17 @@ import "../styles/index.scss";
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
-    <>
-      <Header />
-      <main className="pb-20">
-        <Component {...pageProps} />
-      </main>
+    <div className="site-shell">
+      <div className="site-top-accent" data-print-hide="true" />
+      <div className="site-backdrop" aria-hidden="true" data-print-hide="true" />
+      <div className="site-content">
+        <Header />
+        <main className="pb-20">
+          <Component {...pageProps} />
+        </main>
+      </div>
       <Footer />
-    </>
+    </div>
   );
 }
 

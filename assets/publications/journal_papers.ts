@@ -4,8 +4,7 @@ const JOURNAL_PAPERS: PublicationProps[] = [
   {
     id: "semantic-prompting-ner-2026",
     selected: true,
-    abstract:
-      "Evaluates whether enriching prompts with semantic entity-label descriptions improves open-source LLM performance on biomedical named entity recognition across zero-shot, few-shot, and fine-tuned settings.",
+    abstract: "Extracting structured medical information from unstructured clinical text remains a challenge for biomedical research and decision support. Large language models (LLMs) make prompt-based methods a promising alternative to supervised approaches for Named Entity Recognition (NER) in the biomedical domain. We investigate whether adding semantic descriptions of entity labels to the prompt improves the NER performance of LLMs. We created the semantic descriptions manually from the dataset annotation guidelines and the Oxford English Dictionary, and used them in place of the short label descriptions of the baseline prompt. We evaluate five open-source models, Llama-3.1-8B-Instruct, Meta-Llama-3.1-8B, Llama-3.2-3B-Instruct, DeepSeek-R1-Distill-Qwen-7B and TxGemma-9B-Chat, on the MACCROBAT2020 dataset of clinical case reports and the NCBI Disease Corpus of PubMed abstracts, in zero-shot, few-shot and fine-tuned settings. We measure performance with Exact and Relaxed F1 scores and test the differences with the McNemar test. In the few-shot setting on MACCROBAT2020, semantic prompts improved the Exact F1 score for four of the five models, with the best result increasing from 0.2732 to 0.3288, and the difference was statistically significant (p < 0.01) for three of them. However, the effect depends on the model and the dataset, and for some models semantic prompts decreased performance. In the zero-shot setting on MACCROBAT2020, only the semantic prompts produced valid structured outputs. After fine-tuning, the models reach Exact F1 scores of up to 0.7099 on MACCROBAT2020 and 0.8871 on NCBI, and semantic prompts offer limited benefit, as most differences are not statistically significant.",
     authors: "E. Calcina, E. Novak, D. Mladenić, PREPARE Project Group",
     title:
       "Large Language Models with Semantically Enriched Prompts for Biomedical Named Entity Recognition",
@@ -18,12 +17,12 @@ const JOURNAL_PAPERS: PublicationProps[] = [
     volume: "50",
     number: "3",
     pages: "541-556",
+    keywords: ["Named entity recognition", "large language models", "semantic prompting", "prompt engineering", "medical domain", "biomedicine"],
   },
   {
     id: "clinical-ner-llms-2026",
     selected: true,
-    abstract:
-      "Compares large language model approaches for extracting biomedical entities from multilingual clinical records within the PREPARE project.",
+    abstract: "Medical institutions produce large volumes of unstructured medical data that require the extraction of relevant medical information used for performing clinical studies and statistical analysis. This paper examines the application of large language models (LLMs) for named entity recognition (NER) in the medical domain, with a focus on their practical usefulness in clinical settings. We evaluate both prompt-based and fine-tuned approaches using the MACCROBAT2020 dataset, which includes clinical case reports annotated with biomedical entities. Furthermore, we extend our evaluation of the fine-tuning methodology to three biomedical NER datasets: QUAERO, NCBI, and E3C. The study compares the performance of several open-source LLMs against baseline models, using exact and relaxed F1 scores across multiple entity types. Fine-tuned LLMs achieved higher strict-match accuracy and produced more reliable structured outputs than prompt-based methods, GLiNER variants, and supervised BERT baselines, particularly for complex medical entities. However, BERT-based encoders remained substantially faster and competitive under relaxed matching. Their performance across multiple datasets, although uneven across languages and annotation schemas, together with efficient operation when quantized, indicates potential for clinical pilot studies. Our code is publicly available on GitHub (https://github.com/erikcalcina/llm-medical-ner) under the MIT license.",
     authors: "E. Calcina, E. Novak, D. Mladenić, PREPARE Project Group",
     title:
       "Extracting Biomedical Entities from Clinical Records: A Comparative Study of Large Language Model Approaches",
@@ -35,9 +34,11 @@ const JOURNAL_PAPERS: PublicationProps[] = [
     volume: "40",
     number: "1",
     pages: "2700905",
+    keywords: ["biomedical named entity recognition", "large language models", "medical records", "fine-tuning", "GLiNER", "BERT"],
   },
   {
     id: "synthetic-medical-data-eval-2025",
+    abstract: "Using synthetic data sets to train medicine-focused machine learning models has been shown to enhance their performance; however, most research focuses on English texts. In this paper, we explore generating non-English synthetic medical texts. We propose a methodology for generating medical synthetic data, showcasing it by generating medical texts written in a non-English mixed language. We evaluate our approach with thirteen different language models that are open-source and proprietary, and assess the quality of the data sets in two ways: performing a statistical comparison between the original data set and the generated data sets, and training a classifier to distinguish between original and synthetic examples. The Llama-3.2-3B model achieves the best F1 score of 0.821 ± 0.007 and accuracy of 0.816 ± 0.016, making it most suitable for generating indistinguishable medical synthetic data. In contrast, models like Aya-23, Phi-3, and SmoLLM variants achieve high F1 scores (0.945–0.948), indicating their synthetic data is easily distinguishable from original data. These findings highlight the importance of model selection when generating synthetic medical data sets in non-English languages.",
     authors: "L. Dolinar, E. Calcina, E. Novak",
     title:
       "Evaluating Open-Source Large Language Models for Synthetic Non-English Medical Data Generation Using Prompt-Based Techniques",
@@ -48,9 +49,11 @@ const JOURNAL_PAPERS: PublicationProps[] = [
     doi: "10.31449/inf.v49i27.7763",
     volume: "49",
     number: "27",
+    keywords: ["Synthetic data", "healthcare data", "multilingual data", "large language models", "classification"],
   },
   {
     id: "tarnet-2024",
+    abstract: "Due to sensor failures and other issues, real-world time series may contain missing values, often in consecutive segments. Classification of such time series is an important task with prominent applications in various domains such as medicine, manufacturing, social networks and environmental sciences. In this paper, we consider various approaches that have been designed for this task, in particular, fully-convolutional neural networks (FCNs) with sparsity-invariant convolution and dynamic time warping convolution. We compare their performance to that of a standard transformer, TARNet, which has not been tailored to the classification of time series with missing values. Our results indicate that even this simple transformer may outperform the aforementioned models that were designed to deal with missing values. As this observation is consistent for many datasets from various domains and various distributions of missing values, we conclude that transformers are an exceptionally strong baseline for the classification of time series with missing values. In order to support the reproduction of our results as well as follow-up works, we performed the aforementioned experiments on publicly available time series datasets using a publicly available implementation of TARNet.",
     authors: "K. Buza, E. Novak",
     title:
       "TARNet for the Classification of Time Series with Missing Values: A Strong Baseline",
@@ -62,9 +65,11 @@ const JOURNAL_PAPERS: PublicationProps[] = [
     volume: "16",
     number: "1",
     pages: "1-19",
+    keywords: ["time series classification", "missing values", "transformers", "TARNet"],
   },
   {
     id: "kleefstra-cohort-2024",
+    abstract: "Kleefstra syndrome (KLEFS1) is a rare genetic neurodevelopmental disorder affecting multiple body systems. It continues to be under-researched, and its prevalence remains unknown. This paper builds on the international KLEFS1 cohort of 172 individuals based on the caregiver-reported outcomes collected within the online data collection platform GenIDA and reports the occurrence, frequency and severity of symptoms in KLEFS1. The study clearly shows the importance of caregiver-reported outcomes collections in the rare disease domain. Moreover, the study emphasizes the need for more specific and enhanced data collection methods, suggesting recommendations to optimize caregiver-reported registries and foster an even more profound understanding of rare diseases.",
     authors:
       "T. Zdolšek Draksler, A. Bouman, A. Guček, E. Novak, P. Burger, F. Colin, T. Kleefstra",
     title:
@@ -76,12 +81,12 @@ const JOURNAL_PAPERS: PublicationProps[] = [
     doi: "10.1016/j.ejmg.2024.104974",
     volume: "72",
     pages: "104974",
+    keywords: ["Kleefstra syndrome", "Rare disease", "Cohort study", "Data science", "Registries", "Patient reported outcomes", "Caregiver reported outcomes"],
   },
   {
     id: "text-generation-eval-2024",
     selected: true,
-    abstract:
-      "An evaluation metric for text generation that couples semantic similarity with word-order sensitivity, outperforming BLEU-style baselines.",
+    abstract: "Modern text generation metrics use semantic representations of words to assess the quality of a text generation model without considering the fluency of the generated text. This paper proposes a novel text generation metric that combines adequacy and fluency to measure the quality of the generated text. When computing the final score using optimal transport, the metric considers semantic meaning and word order. We evaluate the metric on text translation data sets consisting of 20 language pairs from various language families and scripts. Using a novel statistic for measuring word order sensitivity, we analyze its adequacy-based performance using Pearson’s r and Kendall’s τ correlation coefficients and their sensitivity to fluency-related modifications. Results show that the proposed metric is the most sensitive to fluency-related changes among all top-performing embedding-based metrics, which were found to be relatively invariant to variations in word order. The proposed metric’s overall adequacy-based performance is lower than the best embedding-based metric but higher than the n-gram matching metrics. Our code is publicly available on GitHub (https://github.com/eriknovak/metric-OPWScore) under the BSD-2-Clause license.",
     authors: "E. Novak, L. Bizjak, D. Mladenić, M. Grobelnik",
     title:
       "Evaluating Text Generation Model Performance by Combining Semantic Meaning and Word Order",
@@ -92,12 +97,12 @@ const JOURNAL_PAPERS: PublicationProps[] = [
     doi: "10.1109/ACCESS.2024.3426082",
     volume: "12",
     pages: "95265-95277",
+    keywords: ["Deep learning", "machine learning", "machine translation", "natural language processing", "performance evaluation"],
   },
   {
     id: "crosslingual-relevance-2022",
     selected: true,
-    abstract:
-      "Examines what drives the relevance scores in cross-lingual document retrieval, making multilingual ranking models interpretable.",
+    abstract: "Modern cross-lingual document retrieval models are capable of finding documents relevant to the query. However, they do not have the capabilities for explaining why the document is relevant. This paper proposes a novel learning-to-rank model named LM-EMD that uses the multilingual BERT language model and Earth Mover’s Distance (EMD) to measure the document’s relevancy to the input query and provide interpretable insights into why a document is relevant. The model uses the query and document token’s contextual embeddings generated with multilingual BERT to measure their distances in the embedding space, which are then used by EMD to calculate the document’s relevance score and identify which document tokens contribute the most to its relevancy. We evaluate the model on five language pairs of varying degrees of similarity and analyze its performance. We find that the model (1) performs similar as the best performing comparing model on high-resource languages, (2) is less effective on low-resource languages, and (3) provides insight into why a document is relevant to the query.",
     authors: "E. Novak, L. Bizjak, D. Mladenić, M. Grobelnik",
     title:
       "Why is a Document Relevant? Understanding the Relevance Scores in Cross-Lingual Document Retrieval",
@@ -108,12 +113,12 @@ const JOURNAL_PAPERS: PublicationProps[] = [
     doi: "10.1016/j.knosys.2022.108545",
     volume: "244",
     pages: "108545",
+    keywords: ["Cross-lingual information retrieval", "Language model", "Optimal transport", "Result interpretability", "Natural language processing"],
   },
   {
     id: "streaming-data-fusion-2019",
     selected: true,
-    abstract:
-      "A streaming data fusion methodology that turns heterogeneous IoT sensor streams into feature vectors ready for machine learning.",
+    abstract: "To achieve the full analytical potential of the streaming data from the internet of things, the interconnection of various data sources is needed. By definition, those sources are heterogeneous and their integration is not a trivial task. A common approach to exploit streaming sensor data potential is to use machine learning techniques for predictive analytics in a way that is agnostic to the domain knowledge. Such an approach can be easily integrated in various use cases. In this paper, we propose a novel framework for data fusion of a set of heterogeneous data streams. The proposed framework enriches streaming sensor data with the contextual and historical information relevant for describing the underlying processes. The final result of the framework is a feature vector, ready to be used in a machine learning algorithm. The framework has been applied to a cloud and to an edge device. In the latter case, incremental learning capabilities have been demonstrated. The reported results illustrate a significant improvement of data-driven models, applied to sensor streams. Beside higher accuracy of the models the platform offers easy setup and thus fast prototyping capabilities in real-world applications.",
     authors: "K. Kenda, B. Kažič, E. Novak, D. Mladenić",
     title: "Streaming Data Fusion for the Internet of Things",
     url: "https://www.mdpi.com/1424-8220/19/8/1955",
@@ -124,6 +129,7 @@ const JOURNAL_PAPERS: PublicationProps[] = [
     volume: "19",
     number: "8",
     pages: "1955",
+    keywords: ["data fusion", "stream mining", "machine learning", "incremental learning", "time-series analysis"],
   },
 ];
 

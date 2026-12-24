@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import cn from "classnames";
 
@@ -97,6 +97,19 @@ export default function Projects() {
   const [mounted, setMounted] = useState(false);
   const [filter, setFilter] = useState<FilterValue>("all");
   const [query, setQuery] = useState("");
+  const [stuck, setStuck] = useState(false);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setStuck(!entry.isIntersecting),
+      { threshold: 0 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -203,7 +216,13 @@ export default function Projects() {
         </p>
       </div>
 
-      <div className={styles.controlsBar} data-print-hide="true">
+      <div ref={sentinelRef} aria-hidden="true" />
+      <div
+        className={cn(styles.controlsBar, {
+          [styles.controlsBarStuck]: stuck,
+        })}
+        data-print-hide="true"
+      >
         <div className={styles.searchBar}>
           <svg
             className={styles.searchIcon}

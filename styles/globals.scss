@@ -4,14 +4,15 @@
 
 @layer base {
   :root {
-    // Classic Academic — light neutral paper theme by default.
-    --ed-bg: #ffffff;
-    --ed-fg: #18181b;
-    --ed-text-secondary: #3f3f46;
-    --ed-muted: #6b7280;
-    --ed-rule: #e5e7eb;
-    --ed-card: #f8f9fa;
-    --ed-input: #f8f9fa;
+    // Classic Academic — warm archival paper theme by default.
+    --ed-bg: #faf8f3;
+    --ed-fg: #1c1917;
+    --ed-text-secondary: #44403c;
+    --ed-muted: #78716c;
+    --ed-rule: #e6e0d5;
+    --ed-card: #f3efe6;
+    --ed-input: #ffffff;
+    --ed-footer-bg: #f3efe6;
     --ed-accent: #1a4b8c;
     --ed-accent-hover: #0f2f5c;
     --ed-badge-bg: #eef3f9;
@@ -33,11 +34,11 @@
       sans-serif;
 
     // Legacy RGB-triple tokens for opacity-aware Tailwind utilities.
-    --color-background-base: 255, 255, 255; // --ed-bg
-    --color-background-highlight: 248, 249, 250; // --ed-card
-    --color-text-base: 24, 24, 27; // --ed-fg
-    --color-text-highlight: 107, 114, 128; // --ed-muted
-    --color-text-highlight-hover: 63, 63, 70; // --ed-text-secondary
+    --color-background-base: 250, 248, 243; // --ed-bg
+    --color-background-highlight: 243, 239, 230; // --ed-card
+    --color-text-base: 28, 25, 23; // --ed-fg
+    --color-text-highlight: 120, 113, 108; // --ed-muted
+    --color-text-highlight-hover: 68, 64, 60; // --ed-text-secondary
     --color-text-link: 26, 75, 140; // --ed-accent
     --color-text-link-hover: 15, 47, 92; // --ed-accent-hover
 
@@ -49,32 +50,33 @@
   }
 
   :root[data-theme="dark"] {
-    // True neutral dark counterpart (no blue-slate cast).
-    --ed-bg: #121212;
-    --ed-fg: #ededed;
-    --ed-text-secondary: #c4c4c8;
-    --ed-muted: #8e8e93;
-    --ed-rule: #28282b;
-    --ed-card: #1b1b1d;
-    --ed-input: #1b1b1d;
-    --ed-accent: #7aa7e8;
-    --ed-accent-hover: #a8c7f5;
+    // Warm charcoal dark counterpart.
+    --ed-bg: #151412;
+    --ed-fg: #f2efe9;
+    --ed-text-secondary: #c9c3b8;
+    --ed-muted: #938c80;
+    --ed-rule: #2b2823;
+    --ed-card: #1d1c19;
+    --ed-input: #1d1c19;
+    --ed-footer-bg: #1b1a17;
+    --ed-accent: #7ea8e6;
+    --ed-accent-hover: #a7c5f2;
     --ed-badge-bg: #1c2635;
     --ed-badge-fg: #9cc0f2;
 
-    --ed-type-journal: #7aa7e8;
+    --ed-type-journal: #7ea8e6;
     --ed-type-conference: #6fc299;
     --ed-type-arxiv: #e09a72;
     --ed-type-dataset: #b39ddb;
     --ed-plate: #ffffff;
 
-    --color-background-base: 18, 18, 18; // --ed-bg
-    --color-background-highlight: 27, 27, 29; // --ed-card
-    --color-text-base: 237, 237, 237; // --ed-fg
-    --color-text-highlight: 142, 142, 147; // --ed-muted
-    --color-text-highlight-hover: 196, 196, 200; // --ed-text-secondary
-    --color-text-link: 122, 167, 232; // --ed-accent
-    --color-text-link-hover: 168, 199, 245; // --ed-accent-hover
+    --color-background-base: 21, 20, 18; // --ed-bg
+    --color-background-highlight: 29, 28, 25; // --ed-card
+    --color-text-base: 242, 239, 233; // --ed-fg
+    --color-text-highlight: 147, 140, 128; // --ed-muted
+    --color-text-highlight-hover: 201, 195, 184; // --ed-text-secondary
+    --color-text-link: 126, 168, 230; // --ed-accent
+    --color-text-link-hover: 167, 197, 242; // --ed-accent-hover
   }
 
   @font-face {
@@ -192,6 +194,99 @@ html,
 body {
   background-color: var(--ed-bg);
   color: var(--ed-fg);
+}
+
+.site-shell {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+.site-top-accent {
+  height: 3px;
+  background: var(--ed-accent);
+  position: relative;
+  z-index: 2;
+}
+
+.site-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 540px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        ellipse 680px 380px at 72% 20%,
+        rgba(26, 75, 140, 0.09),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 520px 300px at 18% 10%,
+        rgba(180, 120, 60, 0.06),
+        transparent 70%
+      );
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      rgba(100, 90, 75, 0.18) 1px,
+      transparent 1px
+    );
+    background-size: 18px 18px;
+    mask-image: radial-gradient(
+      ellipse 80% 85% at 62% 28%,
+      black 20%,
+      transparent 85%
+    );
+    -webkit-mask-image: radial-gradient(
+      ellipse 80% 85% at 62% 28%,
+      black 20%,
+      transparent 85%
+    );
+  }
+}
+
+:root[data-theme="dark"] .site-backdrop {
+  &::before {
+    background:
+      radial-gradient(
+        ellipse 680px 380px at 72% 20%,
+        rgba(126, 168, 230, 0.12),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 520px 300px at 18% 10%,
+        rgba(224, 154, 114, 0.08),
+        transparent 70%
+      );
+  }
+
+  &::after {
+    background-image: radial-gradient(
+      rgba(210, 200, 185, 0.16) 1px,
+      transparent 1px
+    );
+  }
+}
+
+.site-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
 }
 
 @media print {
