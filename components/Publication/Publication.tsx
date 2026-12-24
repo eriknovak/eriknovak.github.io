@@ -7,22 +7,28 @@ import { PublicationProps } from "../../Interfaces";
 import { generateBibtex, copyToClipboard } from "../../utils/bibtex";
 import styles from "./Publication.module.scss";
 
-interface Props extends PublicationProps {
-  /** Home view: title + inline meta line, no abstract or links. */
-}
+interface Props extends PublicationProps {}
 
-/** Publication-type colour coding (option A); keys are lowercase. */
-const TYPE_COLORS: Record<string, string> = {
-  journal: "var(--ed-type-journal)",
-  conference: "var(--ed-type-conference)",
-  arxiv: "var(--ed-type-arxiv)",
-  dataset: "var(--ed-type-dataset)",
-};
+const SELF_AUTHOR_RE = /(E\.\s*Novak|Erik\s+Novak)/gi;
+
+function renderAuthors(authors: string) {
+  const parts = authors.split(SELF_AUTHOR_RE);
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <strong key={idx} className={styles.authorSelf}>
+        {part}
+      </strong>
+    ) : (
+      <span key={idx}>{part}</span>
+    ),
+  );
+}
 
 export default function Publication(props: Props) {
   const { t, ready } = useTranslation("publications");
   const [mounted, setMounted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [showAbstract, setShowAbstract] = useState(Boolean(props.selected));
 
   useEffect(() => {
     setMounted(true);
@@ -46,7 +52,7 @@ export default function Publication(props: Props) {
   } = props;
 
   const tt = (key: string, fallback: string) =>
-    mounted && ready ? t(key) : fallback;
+    mounted && ready && t(key) !== key ? t(key) : fallback;
 
   const handleCopyBibtex = async () => {
     const bibtex = generateBibtex(props);
@@ -57,7 +63,6 @@ export default function Publication(props: Props) {
     }
   };
 
-  const typeColor = type ? TYPE_COLORS[type.toLowerCase()] : undefined;
   const typeLabel = !type
     ? null
     : type === "Journal"
@@ -77,6 +82,7 @@ export default function Publication(props: Props) {
 
   return (
     <div
+      data-print-avoid-break="true"
       className={cn(styles.entry, {
         [styles.entrySelected]: selected,
         [styles.entryWithThumb]: thumbnail,
@@ -97,20 +103,18 @@ export default function Publication(props: Props) {
           <span className={styles.thumb}>{firstPage}</span>
         ))}
       <div>
-        {typeLabel && (
-          <div className={styles.typeKicker} style={{ color: typeColor }}>
-            {selected && <span className={styles.selectedDash} aria-hidden />}
-            {selected && <span>{tt("selected", "Selected")} · </span>}
-            <span>{typeLabel}</span>
-          </div>
-        )}
         <div className={styles.title}>
+          {selected && (
+            <span className={styles.selectedBadge}>
+              {tt("selected", "Selected")}
+            </span>
+          )}
           {url ? (
             <a
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: "var(--ed-fg)", textDecoration: "none" }}
+              className={styles.titleLink}
             >
               {title}
             </a>
@@ -118,39 +122,36 @@ export default function Publication(props: Props) {
             title
           )}
         </div>
-        <div className={styles.meta}>
-          {authors} · <em style={{ fontStyle: "italic" }}>{reference}</em>
+        <div className={styles.authors}>{renderAuthors(authors)}</div>
+        <div className={styles.venue}>
+          <em>{reference}</em>
           {volume ? `, ${volume}${number ? `(${number})` : ""}` : ""}
-          {location ? `, ${location}` : ""} · {year}
+          {location ? `, ${location}` : ""}, {year}
+          {typeLabel ? ` · ${typeLabel}` : ""}
+        </div>
+        <div className={styles.actions} data-print-hide="true">
           {doi && (
-            <>
-              {" · "}
-              <a
-                href={`https://doi.org/${doi}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.action}
-                title={tt("viewDoi", "View DOI")}
-              >
-                DOI
-              </a>
-            </>
+            <a
+              href={`https://doi.org/${doi}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.action}
+              title={tt("viewDoi", "View DOI")}
+            >
+              DOI
+            </a>
           )}
           {pdf && (
-            <>
-              {" · "}
-              <a
-                href={pdf}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.action}
-                title={tt("downloadPdf", "Download PDF")}
-              >
-                {tt("pdf", "PDF")}
-              </a>
-            </>
+            <a
+              href={pdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.action}
+              title={tt("downloadPdf", "Download PDF")}
+            >
+              {tt("pdf", "PDF")}
+            </a>
           )}
-          {" · "}
           <button
             type="button"
             onClick={handleCopyBibtex}
@@ -166,11 +167,23 @@ export default function Publication(props: Props) {
                 {tt("copiedShort", "Copied")}
               </>
             ) : (
-              tt("bibtex", "BibTeX")
+              tt("copyBibtex", "Copy BibTeX")
             )}
           </button>
+          {abstract && (
+            <button
+              type="button"
+              onClick={() => setShowAbstract((prev) => !prev)}
+              className={styles.action}
+              aria-expanded={showAbstract}
+            >
+              {showAbstract
+                ? tt("hideAbstract", "Hide abstract")
+                : tt("abstract", "Abstract")}
+            </button>
+          )}
         </div>
-        {selected && abstract && (
+        {abstract && showAbstract && (
           <div className={styles.abstract}>{abstract}</div>
         )}
       </div>

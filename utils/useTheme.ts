@@ -4,13 +4,6 @@ type Theme = "light" | "dark";
 
 const THEME_STORAGE_KEY = "theme-preference";
 
-function getSystemTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
-
-  const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  return isDark ? "dark" : "light";
-}
-
 function getStoredTheme(): Theme | null {
   if (typeof window === "undefined") return null;
 
@@ -25,8 +18,8 @@ function applyTheme(theme: Theme) {
   if (typeof document === "undefined") return;
 
   const root = document.documentElement;
-  if (theme === "light") {
-    root.setAttribute("data-theme", "light");
+  if (theme === "dark") {
+    root.setAttribute("data-theme", "dark");
   } else {
     root.removeAttribute("data-theme");
   }
@@ -34,12 +27,11 @@ function applyTheme(theme: Theme) {
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => {
-    // Initialize from localStorage or system preference
-    return getStoredTheme() || getSystemTheme();
+    // Light-first Classic Academic default; respect explicit user choice.
+    return getStoredTheme() || "light";
   });
 
   useEffect(() => {
-    // Apply theme on mount and when it changes
     applyTheme(theme);
     localStorage.setItem(THEME_STORAGE_KEY, theme);
   }, [theme]);

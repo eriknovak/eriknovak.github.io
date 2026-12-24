@@ -1,5 +1,3 @@
-/* Boxless ledger entry (option C base). Regular entries carry a small
-   first-page image; selected entries a larger one plus the abstract. */
 .entry {
   padding: 14px 0;
   border-bottom: 1px solid var(--ed-rule);
@@ -11,22 +9,21 @@
 
 .entryWithThumb {
   display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 18px;
+  grid-template-columns: 62px 1fr;
+  gap: 16px;
   align-items: start;
 }
 
 .entrySelected {
-  padding: 8px 0 22px;
+  padding: 14px 0 18px;
 
   &.entryWithThumb {
-    grid-template-columns: 132px 1fr;
-    gap: 24px;
+    grid-template-columns: 104px 1fr;
+    gap: 20px;
   }
 
   .title {
-    font-size: 20px;
-    letter-spacing: -0.2px;
+    font-size: 17.5px;
   }
 }
 
@@ -34,6 +31,7 @@
   display: block;
   background: var(--ed-plate);
   border: 1px solid var(--ed-rule);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   line-height: 0;
   transition: border-color 0.15s ease;
 
@@ -48,37 +46,63 @@
   }
 }
 
-.typeKicker {
+.selectedBadge {
+  display: inline-block;
   font-family: var(--ed-sans);
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 700;
-  color: var(--ed-muted); /* fallback for unknown types */
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 5px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.selectedDash {
-  width: 14px;
-  height: 3px;
-  background: currentColor;
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: var(--ed-badge-bg);
+  color: var(--ed-badge-fg);
+  margin-right: 7px;
+  vertical-align: 1px;
 }
 
 .title {
-  font-family: var(--ed-serif);
-  font-size: 15.5px;
+  font-family: var(--ed-sans);
+  font-size: 16px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.38;
   margin-bottom: 4px;
+  color: var(--ed-fg);
 }
 
-.meta {
-  font-size: 13px;
+.titleLink {
+  color: var(--ed-fg);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--ed-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.authors {
+  font-size: 14px;
+  color: var(--ed-text-secondary);
+  line-height: 1.45;
+}
+
+.authorSelf {
+  color: var(--ed-fg);
+  font-weight: 700;
+}
+
+.venue {
+  font-size: 13.5px;
   color: var(--ed-muted);
-  line-height: 1.55;
+  line-height: 1.45;
+  margin-top: 3px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 13.5px;
 }
 
 .action {
@@ -88,22 +112,27 @@
   margin: 0;
   cursor: pointer;
   font-family: var(--ed-sans);
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--ed-accent);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ed-accent) 40%, transparent);
+  text-underline-offset: 3px;
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
 
   &:hover {
-    text-decoration: underline;
+    color: var(--ed-accent-hover);
+    text-decoration-color: currentColor;
   }
 }
 
 .abstract {
   font-size: 14px;
-  color: var(--ed-text-secondary);
-  font-style: italic;
+  color: var(--ed-muted);
   line-height: 1.55;
-  margin-top: 9px;
-  max-width: 62ch;
+  margin-top: 8px;
+  max-width: 60ch;
 }
 
 @media (max-width: 720px) {
@@ -112,7 +141,7 @@
   }
 
   .entrySelected.entryWithThumb {
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 84px 1fr;
     gap: 16px;
   }
 }

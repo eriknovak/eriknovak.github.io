@@ -76,7 +76,16 @@ export default function SEO({
       <link rel="icon" href={`${BASE_PATH}/favicon.ico`} sizes="48x48" />
       <link rel="icon" href={`${BASE_PATH}/favicon.svg`} type="image/svg+xml" />
       <link rel="apple-touch-icon" href={`${BASE_PATH}/apple-touch-icon.png`} />
-      <meta name="theme-color" content="#141821" />
+      <meta
+        name="theme-color"
+        content="#ffffff"
+        media="(prefers-color-scheme: light)"
+      />
+      <meta
+        name="theme-color"
+        content="#121212"
+        media="(prefers-color-scheme: dark)"
+      />
 
       {noindex && <meta name="robots" content="noindex,nofollow" />}
 

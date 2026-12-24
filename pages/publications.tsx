@@ -19,6 +19,22 @@ import styles from "./publications.module.scss";
 
 type FilterValue = "all" | "Journal" | "Conference" | "arXiv" | "Datasets";
 
+const VALID_FILTERS: FilterValue[] = [
+  "all",
+  "Journal",
+  "Conference",
+  "arXiv",
+  "Datasets",
+];
+
+function parseFilterParam(raw: string | null): FilterValue {
+  if (!raw) return "all";
+  const found = VALID_FILTERS.find(
+    (v) => v.toLowerCase() === raw.toLowerCase(),
+  );
+  return found ?? "all";
+}
+
 const ALL_PAPERS: PublicationProps[] = [
   ...JOURNAL_PAPERS.map((paper) => ({ ...paper, type: "Journal" })),
   ...CONFERENCE_PAPERS.map((paper) => ({ ...paper, type: "Conference" })),
@@ -87,8 +103,23 @@ export default function Publications({
   const [query, setQuery] = useState("");
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    const type = parseFilterParam(params.get("type"));
+    if (q) setQuery(q);
+    if (type !== "all") setFilter(type);
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+    const params = new URLSearchParams();
+    if (query.trim()) params.set("q", query.trim());
+    if (filter !== "all") params.set("type", filter);
+    const qs = params.toString();
+    const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
+    window.history.replaceState(null, "", nextUrl);
+  }, [mounted, query, filter]);
 
   const tt = (key: string, fallback: string) =>
     mounted && ready ? t(key) : fallback;
@@ -128,7 +159,6 @@ export default function Publications({
       },
       {},
     );
-    // Featured (selected) papers lead their year group.
     for (const list of Object.values(groups)) {
       list.sort((a, b) => Number(!!b.selected) - Number(!!a.selected));
     }
@@ -140,13 +170,10 @@ export default function Publications({
     value,
     label,
     count,
-    dot,
   }: {
     value: FilterValue;
     label: string;
     count: number;
-    /** Type-coding colour (option A); omitted for "All". */
-    dot?: string;
   }) => {
     const active = filter === value;
     return (
@@ -157,9 +184,6 @@ export default function Publications({
           [styles.filterChipActive]: active,
         })}
       >
-        {dot && (
-          <span className={styles.filterDot} style={{ background: dot }} />
-        )}
         {label} ({count})
       </button>
     );
@@ -174,82 +198,80 @@ export default function Publications({
       />
 
       <div className={styles.hero}>
-        <div className={styles.heroKicker}>
-          {ALL_PAPERS.length} {tt("kickerSuffix", "papers")}
-        </div>
         <h1 className={styles.heroH1}>{tt("h1", "Publications")}</h1>
         <p className={styles.heroLead}>
-          {tt("lead", "Journal articles & conference papers, grouped by year.")}
+          {tt(
+            "lead",
+            "Journal articles, conference papers, preprints, and datasets, grouped by year.",
+          )}
         </p>
       </div>
 
-      <div className={styles.searchBar}>
-        <svg
-          className={styles.searchIcon}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="11" cy="11" r="7" />
-          <line x1="16.5" y1="16.5" x2="21" y2="21" />
-        </svg>
-        <input
-          type="search"
-          className={styles.searchInput}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={tt(
-            "searchPlaceholder",
-            "Search by title, author, venue or abstract",
-          )}
-          aria-label={tt("searchLabel", "Search publications")}
-        />
-        {query && (
-          <button
-            type="button"
-            className={styles.searchClear}
-            onClick={() => setQuery("")}
-            aria-label={tt("searchClear", "Clear search")}
+      <div className={styles.controlsBar} data-print-hide="true">
+        <div className={styles.searchBar}>
+          <svg
+            className={styles.searchIcon}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
           >
-            ×
-          </button>
-        )}
-      </div>
+            <circle cx="11" cy="11" r="7" />
+            <line x1="16.5" y1="16.5" x2="21" y2="21" />
+          </svg>
+          <input
+            type="search"
+            className={styles.searchInput}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={tt(
+              "searchPlaceholder",
+              "Search by title, author, venue or abstract",
+            )}
+            aria-label={tt("searchLabel", "Search publications")}
+          />
+          {query && (
+            <button
+              type="button"
+              className={styles.searchClear}
+              onClick={() => setQuery("")}
+              aria-label={tt("searchClear", "Clear search")}
+            >
+              ×
+            </button>
+          )}
+        </div>
 
-      <div className={styles.filterBar}>
-        <FilterChip
-          value="all"
-          label={tt("filterAll", "All")}
-          count={counts.all}
-        />
-        <FilterChip
-          value="Journal"
-          label={tt("filterJournal", "Journal")}
-          count={counts.Journal}
-          dot="var(--ed-type-journal)"
-        />
-        <FilterChip
-          value="Conference"
-          label={tt("filterConf", "Conference")}
-          count={counts.Conference}
-          dot="var(--ed-type-conference)"
-        />
-        <FilterChip
-          value="arXiv"
-          label={tt("filterArxiv", "arXiv")}
-          count={counts.arXiv}
-          dot="var(--ed-type-arxiv)"
-        />
-        <FilterChip
-          value="Datasets"
-          label={tt("filterDatasets", "Datasets")}
-          count={counts.Datasets}
-          dot="var(--ed-type-dataset)"
-        />
+        <div className={styles.filterBar}>
+          <FilterChip
+            value="all"
+            label={tt("filterAll", "All")}
+            count={counts.all}
+          />
+          <FilterChip
+            value="Journal"
+            label={tt("filterJournal", "Journal")}
+            count={counts.Journal}
+          />
+          <FilterChip
+            value="Conference"
+            label={tt("filterConf", "Conference")}
+            count={counts.Conference}
+          />
+          <FilterChip
+            value="arXiv"
+            label={tt("filterArxiv", "arXiv")}
+            count={counts.arXiv}
+          />
+          <FilterChip
+            value="Datasets"
+            label={tt("filterDatasets", "Datasets")}
+            count={counts.Datasets}
+          />
+        </div>
       </div>
 
       {years.length === 0 && (

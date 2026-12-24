@@ -4,43 +4,42 @@
 
 @layer base {
   :root {
-    // Editorial Minimal — navy dark theme by default. Hex tokens are used
-    // directly by the new components; the legacy --color-* triples below
-    // are rewired to the same palette so any unmigrated Tailwind classes
-    // (text-base / bg-base / text-highlight / text-link) keep rendering.
-    --ed-bg: #141821;
-    --ed-fg: #e6eaf2;
-    --ed-text-secondary: #c6ccda;
-    --ed-muted: #97a0b2;
-    --ed-rule: #2a3140;
-    --ed-card: #1b212c;
-    --ed-input: #222a38;
-    --ed-accent: #93a9de;
+    // Classic Academic — light neutral paper theme by default.
+    --ed-bg: #ffffff;
+    --ed-fg: #18181b;
+    --ed-text-secondary: #3f3f46;
+    --ed-muted: #6b7280;
+    --ed-rule: #e5e7eb;
+    --ed-card: #f8f9fa;
+    --ed-input: #f8f9fa;
+    --ed-accent: #1a4b8c;
+    --ed-accent-hover: #0f2f5c;
+    --ed-badge-bg: #eef3f9;
+    --ed-badge-fg: #1a4b8c;
 
-    // Publication-type coding (option A) + white plate for logos/thumbnails.
-    --ed-type-journal: #93a9de;
-    --ed-type-conference: #6fbf99;
-    --ed-type-arxiv: #e09a72;
-    --ed-type-dataset: #b39ddb;
+    // Publication-type accents (muted academic tones) + white plate for thumbnails.
+    --ed-type-journal: #1a4b8c;
+    --ed-type-conference: #236347;
+    --ed-type-arxiv: #9a4724;
+    --ed-type-dataset: #5e448a;
     --ed-plate: #ffffff;
 
-    // Single-font pairing — Atkinson everywhere (low-vision friendly).
-    // The aliases are kept so a future refactor can re-introduce a serif
-    // pairing in one place.
+    // Single-font system — Atkinson Hyperlegible (low-vision friendly).
     --font-family-header: "Atkinson Hyperlegible";
     --font-family-body: "Atkinson Hyperlegible";
-    --ed-serif: "Atkinson Hyperlegible", Georgia, serif;
-    --ed-sans: "Atkinson Hyperlegible", -apple-system, system-ui, sans-serif;
+    --ed-serif: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont,
+      sans-serif;
+    --ed-sans: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont,
+      sans-serif;
 
-    // Legacy RGB-triple tokens. Mapped to the new palette so opacity-aware
-    // Tailwind utilities (rgb(var(--token), 0.5)) continue to work.
-    --color-background-base: 20, 24, 33; // --ed-bg
-    --color-background-highlight: 27, 33, 44; // --ed-card
-    --color-text-base: 230, 234, 242; // --ed-fg
-    --color-text-highlight: 151, 160, 178; // --ed-muted
-    --color-text-highlight-hover: 198, 204, 218; // --ed-text-secondary
-    --color-text-link: 147, 169, 222; // --ed-accent
-    --color-text-link-hover: 230, 234, 242; // --ed-fg
+    // Legacy RGB-triple tokens for opacity-aware Tailwind utilities.
+    --color-background-base: 255, 255, 255; // --ed-bg
+    --color-background-highlight: 248, 249, 250; // --ed-card
+    --color-text-base: 24, 24, 27; // --ed-fg
+    --color-text-highlight: 107, 114, 128; // --ed-muted
+    --color-text-highlight-hover: 63, 63, 70; // --ed-text-secondary
+    --color-text-link: 26, 75, 140; // --ed-accent
+    --color-text-link-hover: 15, 47, 92; // --ed-accent-hover
 
     // Scrollbar
     --width-scrollbar-sm: 6px;
@@ -49,31 +48,33 @@
     --color-scrollbar-thumb: var(--color-text-highlight);
   }
 
-  :root[data-theme="light"] {
-    // Cool porcelain counterpart of the navy dark theme: same hue family,
-    // inverted ground. The accent is the light-mode sibling of #93a9de.
-    --ed-bg: #f6f7fa;
-    --ed-fg: #12151c;
-    --ed-text-secondary: #3a4150;
-    --ed-muted: #626b7d;
-    --ed-rule: #dde1e9;
-    --ed-card: #eef0f5;
-    --ed-input: #e8ebf2;
-    --ed-accent: #3e5ba9;
+  :root[data-theme="dark"] {
+    // True neutral dark counterpart (no blue-slate cast).
+    --ed-bg: #121212;
+    --ed-fg: #ededed;
+    --ed-text-secondary: #c4c4c8;
+    --ed-muted: #8e8e93;
+    --ed-rule: #28282b;
+    --ed-card: #1b1b1d;
+    --ed-input: #1b1b1d;
+    --ed-accent: #7aa7e8;
+    --ed-accent-hover: #a8c7f5;
+    --ed-badge-bg: #1c2635;
+    --ed-badge-fg: #9cc0f2;
 
-    --ed-type-journal: #3e5ba9;
-    --ed-type-conference: #2e7d58;
-    --ed-type-arxiv: #b0542a;
-    --ed-type-dataset: #7a5aa8;
+    --ed-type-journal: #7aa7e8;
+    --ed-type-conference: #6fc299;
+    --ed-type-arxiv: #e09a72;
+    --ed-type-dataset: #b39ddb;
     --ed-plate: #ffffff;
 
-    --color-background-base: 246, 247, 250; // --ed-bg
-    --color-background-highlight: 238, 240, 245; // --ed-card
-    --color-text-base: 18, 21, 28; // --ed-fg
-    --color-text-highlight: 98, 107, 125; // --ed-muted
-    --color-text-highlight-hover: 58, 65, 80; // --ed-text-secondary
-    --color-text-link: 62, 91, 169; // --ed-accent
-    --color-text-link-hover: 18, 21, 28; // --ed-fg
+    --color-background-base: 18, 18, 18; // --ed-bg
+    --color-background-highlight: 27, 27, 29; // --ed-card
+    --color-text-base: 237, 237, 237; // --ed-fg
+    --color-text-highlight: 142, 142, 147; // --ed-muted
+    --color-text-highlight-hover: 196, 196, 200; // --ed-text-secondary
+    --color-text-link: 122, 167, 232; // --ed-accent
+    --color-text-link-hover: 168, 199, 245; // --ed-accent-hover
   }
 
   @font-face {
@@ -97,17 +98,29 @@
         format("woff2");
   }
 
-  // Italics fall back to browser-synthesized italic (no italic woff2 shipped
-  // yet); declared so font-style: italic resolves to *something*.
   @font-face {
     font-family: "Atkinson Hyperlegible";
     font-weight: 400 500;
     font-style: italic;
-    src:
-      url("../public/fonts/Atkinson-Hyperlegible-Regular-102.woff")
-        format("woff"),
-      url("../public/fonts/Atkinson-Hyperlegible-Regular-102a.woff2")
-        format("woff2");
+    font-display: swap;
+    src: url("../public/fonts/Atkinson-Hyperlegible-Italic-latin-ext.woff2")
+      format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+      U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+      U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+      U+A720-A7FF;
+  }
+
+  @font-face {
+    font-family: "Atkinson Hyperlegible";
+    font-weight: 400 500;
+    font-style: italic;
+    font-display: swap;
+    src: url("../public/fonts/Atkinson-Hyperlegible-Italic-latin.woff2")
+      format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+      U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+      U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
 
   // Legacy alias — older Tailwind config still references "Merriweather Sans"
@@ -179,4 +192,39 @@ html,
 body {
   background-color: var(--ed-bg);
   color: var(--ed-fg);
+}
+
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    --ed-bg: #ffffff;
+    --ed-fg: #000000;
+    --ed-text-secondary: #222222;
+    --ed-muted: #555555;
+    --ed-rule: #cccccc;
+    --ed-card: #ffffff;
+    --ed-accent: #1a4b8c;
+    --ed-badge-bg: #f0f0f0;
+    --ed-badge-fg: #000000;
+  }
+
+  header,
+  footer,
+  [data-print-hide="true"] {
+    display: none !important;
+  }
+
+  main {
+    padding-bottom: 0 !important;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+
+  .project-card,
+  [data-print-avoid-break="true"] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }

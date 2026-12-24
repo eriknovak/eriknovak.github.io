@@ -28,35 +28,37 @@ export default function Header() {
   }, []);
 
   return (
-    <nav className={styles.container}>
-      <div className={styles.content}>
+    <header className={styles.container}>
+      <nav className={styles.content} aria-label="Main navigation">
         <Link href="/" className={styles.brand}>
           Erik Novak
         </Link>
-        <div className={styles.links}>
-          {pages.map((page) => {
-            const isActive =
-              router.route === page.route ||
-              (page.route !== "/" && router.route.startsWith(page.route + "/"));
-            return (
-              <Link
-                href={page.route}
-                key={page.route}
-                className={cn(styles.link, {
-                  [styles["link--active"]]: isActive,
-                })}
-              >
-                {mounted && ready ? t(page.titleKey) : page.fallback}
-              </Link>
-            );
-          })}
+        <div className={styles.right}>
+          <div className={styles.links}>
+            {pages.map((page) => {
+              const isActive =
+                router.route === page.route ||
+                (page.route !== "/" &&
+                  router.route.startsWith(page.route + "/"));
+              return (
+                <Link
+                  href={page.route}
+                  key={page.route}
+                  className={cn(styles.link, {
+                    [styles["link--active"]]: isActive,
+                  })}
+                >
+                  {mounted && ready ? t(page.titleKey) : page.fallback}
+                </Link>
+              );
+            })}
+          </div>
+          <div className={styles.controls}>
+            {mounted && <LanguageSwitcher />}
+            <ThemeToggle />
+          </div>
         </div>
-        <div className={styles.controls}>
-          {mounted && <LanguageSwitcher />}
-          <span className={styles.divider} aria-hidden />
-          <ThemeToggle />
-        </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }

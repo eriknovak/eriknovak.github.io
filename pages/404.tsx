@@ -13,7 +13,14 @@ export default function Custom404() {
   }, []);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[50vh] text-center">
+    <div
+      style={{
+        maxWidth: 820,
+        margin: "0 auto",
+        padding: "72px 28px",
+        fontFamily: "var(--ed-sans)",
+      }}
+    >
       <SEO
         title="Page Not Found"
         description="The page you're looking for doesn't exist."
@@ -21,19 +28,49 @@ export default function Custom404() {
         noindex
       />
 
-      <h1 className="text-6xl lg:text-8xl font-bold mb-4">404</h1>
-      <h2 className="text-2xl lg:text-3xl font-semibold mb-6 text-highlight">
+      <h1
+        style={{
+          fontSize: 40,
+          fontWeight: 700,
+          margin: "0 0 8px",
+          color: "var(--ed-fg)",
+        }}
+      >
+        404
+      </h1>
+      <h2
+        style={{
+          fontSize: 20,
+          fontWeight: 700,
+          margin: "0 0 12px",
+          color: "var(--ed-text-secondary)",
+        }}
+      >
         {mounted && ready ? t("notFound.title") : "Page Not Found"}
       </h2>
-      <p className="text-lg mb-8 max-w-md">
+      <p
+        style={{
+          fontSize: 16,
+          lineHeight: 1.6,
+          color: "var(--ed-muted)",
+          margin: "0 0 24px",
+          maxWidth: "48ch",
+        }}
+      >
         {mounted && ready
           ? t("notFound.description")
           : "The page you're looking for doesn't exist or has been moved."}
       </p>
-      <Link href="/" legacyBehavior>
-        <a className="px-6 py-3 bg-base-highlight rounded-lg transition-all hover:shadow-lg hover:scale-105 text-link hover:text-link-hover font-medium">
-          {mounted && ready ? t("notFound.backHome") : "Back to Home"}
-        </a>
+      <Link
+        href="/"
+        style={{
+          fontSize: 15,
+          color: "var(--ed-accent)",
+          textDecoration: "underline",
+          textUnderlineOffset: 3,
+        }}
+      >
+        ← {mounted && ready ? t("notFound.backHome") : "Back to Home"}
       </Link>
     </div>
   );

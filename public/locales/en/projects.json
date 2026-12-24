@@ -7,5 +7,13 @@
   "pastProjects": "Past",
   "pastMeta": "Completed",
   "contribution": "Contribution",
-  "archived": "archived"
+  "archived": "archived",
+  "filterAll": "All",
+  "filterEu": "European",
+  "filterNational": "National",
+  "filterOpenSource": "Open Source",
+  "searchPlaceholder": "Search by title, programme, tool or description",
+  "searchLabel": "Search projects",
+  "searchClear": "Clear search",
+  "noResults": "No projects match"
 }
