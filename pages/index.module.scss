@@ -8,8 +8,8 @@
 
 .intro {
   display: grid;
-  grid-template-columns: 1fr 240px;
-  gap: 40px;
+  grid-template-columns: 1fr 280px;
+  gap: 36px;
   align-items: start;
 }
 
@@ -124,7 +124,7 @@
 
   .photoCol {
     order: -1;
-    max-width: 220px;
+    max-width: 260px;
   }
 
   .sectionHeader {
