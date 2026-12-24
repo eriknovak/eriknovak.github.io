@@ -41,6 +41,8 @@ const WIDTH = 480; // 92px display width — 480px keeps it crisp on retina
  */
 const SOURCES = {
   // Journal papers
+  "semantic-prompting-ner-2026":
+    "https://www.informatica.si/index.php/informatica/article/download/13820/6904",
   "clinical-ner-llms-2026":
     "https://www.tandfonline.com/doi/pdf/10.1080/08839514.2026.2700905",
   "synthetic-medical-data-eval-2025":
