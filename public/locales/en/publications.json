@@ -22,5 +22,7 @@
   "searchPlaceholder": "Search by title, author, venue or abstract",
   "searchLabel": "Search publications",
   "searchClear": "Clear search",
-  "noResults": "No publications match"
+  "noResults": "No publications match",
+  "abstract": "Abstract",
+  "hideAbstract": "Hide abstract"
 }

@@ -23,10 +23,10 @@ import sharp from "sharp";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "public");
 
-const BG = "#141821";
-const FG = "#e6eaf2";
-const ACCENT = "#93a9de";
-const RULE = "#2a3140";
+const BG = "#ffffff";
+const FG = "#18181b";
+const ACCENT = "#1a4b8c";
+const RULE = "#d4d4d8";
 
 // `rounded` draws the tile with corners + hairline; apple-touch-icon is square.
 const svg = (rounded) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">

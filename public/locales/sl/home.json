@@ -1,12 +1,12 @@
 {
-  "h1a": "Erik Novak.",
-  "h1b1": "Raziskave UI,",
-  "h1b2": "jezik in podatki.",
+  "name": "Erik Novak",
+  "role": "Raziskovalec UI · Obdelava naravnega jezika in analiza podatkov",
   "bio": {
     "body1": "Ukvarjam se z obdelavo naravnega jezika — analizo besedilnih dokumentov in besedilnih tokov, polavtomatskim raziskovanjem podatkov ter vizualizacijo besedilnih podatkov.",
-    "body2": "Višji raziskovalec na <link1>Odseku za umetno inteligenco</link1>, Inštitut Jožef Stefan. Podatkovni znanstvenik pri <link2>Event Registry</link2>. Asistent na <link3>Mednarodni podiplomski šoli Jožefa Stefana</link3>."
+    "body2": "Podatkovni znanstvenik pri <link2>Event Registry</link2>. Višji raziskovalec na <link1>Odseku za umetno inteligenco</link1>, Inštitut Jožef Stefan. Asistent na <link3>Mednarodni podiplomski šoli Jožefa Stefana</link3>."
   },
   "activeTitle": "Aktivni projekti",
   "pubsTitle": "Zadnje publikacije",
-  "seeAll": "Vse"
+  "seeAll": "Vsi projekti",
+  "seeAllPubs": "Vse publikacije"
 }

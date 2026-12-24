@@ -1,27 +1,16 @@
 .toggle {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 0;
+  justify-content: center;
+  padding: 4px;
   border: none;
+  border-radius: 4px;
   background: transparent;
   cursor: pointer;
-  font-family: var(--ed-sans);
-  font-size: 12px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--ed-muted);
-}
-
-.label {
   color: var(--ed-muted);
   transition: color 0.15s ease;
 
-  &--active {
+  &:hover {
     color: var(--ed-fg);
   }
-}
-
-.divider {
-  color: var(--ed-muted);
 }

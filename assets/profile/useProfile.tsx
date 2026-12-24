@@ -7,12 +7,13 @@ interface ProfileData {
 }
 
 const linkStyle: React.CSSProperties = {
-  borderBottom: "1px solid var(--ed-fg)",
-  color: "var(--ed-fg)",
-  textDecoration: "none",
+  color: "var(--ed-accent)",
+  textDecoration: "underline",
+  textDecorationColor: "color-mix(in srgb, var(--ed-accent) 40%, transparent)",
+  textUnderlineOffset: "3px",
 };
 
-const linkClass = "underline-offset-4 hover:underline";
+const linkClass = "hover:text-link-hover";
 
 const FallbackDescription = () => (
   <>
@@ -21,17 +22,7 @@ const FallbackDescription = () => (
       analysis, semi-automatic data exploration, and visualization of text data.
     </p>
     <p style={{ margin: 0 }}>
-      Senior Researcher at the{" "}
-      <a
-        className={linkClass}
-        href="https://ailab.ijs.si/"
-        target="_blank"
-        rel="noopener noreferrer"
-        style={linkStyle}
-      >
-        Department for Artificial Intelligence
-      </a>
-      , Jožef Stefan Institute. Data Scientist at{" "}
+      Data Scientist at{" "}
       <a
         className={linkClass}
         href="https://eventregistry.org/"
@@ -41,7 +32,17 @@ const FallbackDescription = () => (
       >
         Event Registry
       </a>
-      . Teaching assistant at the{" "}
+      . Senior Researcher at the{" "}
+      <a
+        className={linkClass}
+        href="https://ailab.ijs.si/"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={linkStyle}
+      >
+        Department for Artificial Intelligence
+      </a>
+      , Jožef Stefan Institute. Teaching assistant at the{" "}
       <a
         className={linkClass}
         href="https://www.mps.si/en/"
@@ -49,7 +50,7 @@ const FallbackDescription = () => (
         rel="noopener noreferrer"
         style={linkStyle}
       >
-        IPS PhD School
+        Jožef Stefan International Postgraduate School
       </a>
       .
     </p>

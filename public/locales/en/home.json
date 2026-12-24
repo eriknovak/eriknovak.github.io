@@ -1,12 +1,12 @@
 {
-  "h1a": "Erik Novak.",
-  "h1b1": "AI research,",
-  "h1b2": "language & data.",
+  "name": "Erik Novak",
+  "role": "AI Researcher · Natural Language Processing & Data Analysis",
   "bio": {
     "body1": "I work on natural language processing — text-document and text-stream analysis, semi-automatic data exploration, and visualization of text data.",
-    "body2": "Senior Researcher at the <link1>Department for Artificial Intelligence</link1>, Jožef Stefan Institute. Data Scientist at <link2>Event Registry</link2>. Teaching assistant at the <link3>Jožef Stefan International Postgraduate School</link3>."
+    "body2": "Data Scientist at <link2>Event Registry</link2>. Senior Researcher at the <link1>Department for Artificial Intelligence</link1>, Jožef Stefan Institute. Teaching assistant at the <link3>Jožef Stefan International Postgraduate School</link3>."
   },
   "activeTitle": "Active Projects",
   "pubsTitle": "Latest Publications",
-  "seeAll": "See all"
+  "seeAll": "All projects",
+  "seeAllPubs": "All publications"
 }

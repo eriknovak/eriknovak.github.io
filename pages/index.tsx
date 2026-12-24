@@ -1,13 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faArrowUpRightFromSquare,
-  faChevronRight,
-} from "@fortawesome/free-solid-svg-icons";
-import cn from "classnames";
-
 import Link from "../components/Link";
 import Project from "../components/Project";
 import Publication from "../components/Publication";
@@ -47,44 +40,10 @@ const SectionHeader = ({
   href: string;
   cta: string;
 }) => (
-  <div
-    style={{
-      marginTop: 80,
-      marginBottom: 24,
-      paddingBottom: 16,
-      borderBottom: "1px solid var(--ed-rule)",
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "baseline",
-    }}
-  >
-    <h2
-      style={{
-        fontFamily: "var(--ed-serif)",
-        fontWeight: 400,
-        fontSize: 32,
-        margin: 0,
-        letterSpacing: "-0.5px",
-      }}
-    >
-      {title}
-    </h2>
-    <Link
-      href={href}
-      style={{
-        fontFamily: "var(--ed-sans)",
-        fontSize: 12,
-        letterSpacing: "1px",
-        color: "var(--ed-accent)",
-        textTransform: "uppercase",
-        textDecoration: "none",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 6,
-      }}
-    >
-      <span>{cta}</span>
-      <FontAwesomeIcon icon={faChevronRight} style={{ fontSize: 10 }} />
+  <div className={styles.sectionHeader}>
+    <h2 className={styles.sectionTitle}>{title}</h2>
+    <Link href={href} className={styles.sectionLink}>
+      {cta} →
     </Link>
   </div>
 );
@@ -115,59 +74,58 @@ export default function Home({ thumbnailIds }: { thumbnailIds: string[] }) {
         type="profile"
       />
 
-      <h1 className={styles.heroTitle}>{tt("h1a", "Erik Novak.")}</h1>
-      <h1 className={cn(styles.heroTitle, styles.heroTitleItalic)}>
-        {tt("h1b1", "AI research,")}
-        <br />
-        {tt("h1b2", "language & data.")}
-      </h1>
-
-      <div className={styles.bio}>
-        <div className={styles.bioText}>{profile.description}</div>
+      <section className={styles.intro}>
         <div>
-          <div className={styles.bioImageFrame}>
-            <img
-              src="./imgs/profile.jpg"
-              alt="Dr. Erik Novak — AI Researcher"
-              className={styles.bioImage}
-            />
+          <h1 className={styles.name}>{tt("name", "Erik Novak")}</h1>
+          <p className={styles.role}>
+            {tt(
+              "role",
+              "AI Researcher · Natural Language Processing & Data Analysis",
+            )}
+          </p>
+          <div className={styles.bioText}>{profile.description}</div>
+          <div className={styles.profileLinks}>
+            {ACADEMIC_PROFILE.map((link) => (
+              <a
+                key={link.label}
+                href={link.url}
+                target={link.url.startsWith("mailto:") ? undefined : "_blank"}
+                rel={
+                  link.url.startsWith("mailto:")
+                    ? undefined
+                    : "noopener noreferrer"
+                }
+                className={styles.profileLink}
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
         </div>
-      </div>
-
-      <div className={styles.profileLinks}>
-        {ACADEMIC_PROFILE.map((link) => (
-          <a
-            key={link.label}
-            href={link.url}
-            target={link.url.startsWith("mailto:") ? undefined : "_blank"}
-            rel={
-              link.url.startsWith("mailto:") ? undefined : "noopener noreferrer"
-            }
-            className={styles.profileLink}
-          >
-            <span>{link.label}</span>
-            <FontAwesomeIcon
-              icon={faArrowUpRightFromSquare}
-              style={{ color: "var(--ed-muted)", fontSize: 10 }}
-            />
-          </a>
-        ))}
-      </div>
+        <div className={styles.photoCol}>
+          <img
+            src="./imgs/profile.jpg"
+            alt="Dr. Erik Novak — AI Researcher"
+            className={styles.bioImage}
+          />
+        </div>
+      </section>
 
       <SectionHeader
         title={tt("activeTitle", "Active Projects")}
         href="/projects"
-        cta={tt("seeAll", "See all")}
+        cta={tt("seeAll", "All projects")}
       />
-      {CURRENT_PROJECTS.map((p) => (
-        <Project key={p.title} {...p} minimal />
-      ))}
+      <div>
+        {CURRENT_PROJECTS.map((p) => (
+          <Project key={p.title} {...p} minimal />
+        ))}
+      </div>
 
       <SectionHeader
         title={tt("pubsTitle", "Latest Publications")}
         href="/publications"
-        cta={tt("seeAll", "See all")}
+        cta={tt("seeAllPubs", "All publications")}
       />
       <div>
         {withThumbnails(LATEST_PUBLICATIONS, thumbnailIds).map((p) => (
