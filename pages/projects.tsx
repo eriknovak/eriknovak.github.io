@@ -69,6 +69,7 @@ function matchesQuery(p: ProjectProps, query: string) {
       p.title,
       p.type,
       p.cordis,
+      p.sicris,
       p.startDate,
       p.endDate,
       ...(p.description ?? []),
