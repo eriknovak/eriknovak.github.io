@@ -2,6 +2,24 @@ import { PublicationProps } from "../../Interfaces";
 
 const JOURNAL_PAPERS: PublicationProps[] = [
   {
+    id: "semantic-prompting-ner-2026",
+    selected: true,
+    abstract:
+      "Evaluates whether enriching prompts with semantic entity-label descriptions improves open-source LLM performance on biomedical named entity recognition across zero-shot, few-shot, and fine-tuned settings.",
+    authors: "E. Calcina, E. Novak, D. Mladenić, PREPARE Project Group",
+    title:
+      "Large Language Models with Semantically Enriched Prompts for Biomedical Named Entity Recognition",
+    url: "https://www.informatica.si/index.php/informatica/article/view/13820",
+    pdf: "https://www.informatica.si/index.php/informatica/article/download/13820/6904",
+    reference: "Informatica",
+    location: null,
+    year: 2026,
+    doi: "10.31449/inf.v50i3.13820",
+    volume: "50",
+    number: "3",
+    pages: "541-556",
+  },
+  {
     id: "clinical-ner-llms-2026",
     selected: true,
     abstract:
