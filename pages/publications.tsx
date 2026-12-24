@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import cn from "classnames";
 
@@ -74,12 +74,19 @@ const normalize = (value: string) => {
 const escapeRegExp = (value: string) =>
   value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/** Every query token must start a word in title, authors, venue or abstract. */
+/** Every query token must start a word in title, authors, venue, keywords or abstract. */
 function matchesQuery(p: PublicationProps, query: string) {
   const tokens = normalize(query).split(/\s+/).filter(Boolean);
   if (tokens.length === 0) return true;
   const haystack = normalize(
-    [p.title, p.authors, p.reference, p.location, p.abstract]
+    [
+      p.title,
+      p.authors,
+      p.reference,
+      p.location,
+      p.abstract,
+      ...(p.keywords || []),
+    ]
       .filter(Boolean)
       .join(" "),
   );
@@ -101,6 +108,19 @@ export default function Publications({
   const [mounted, setMounted] = useState(false);
   const [filter, setFilter] = useState<FilterValue>("all");
   const [query, setQuery] = useState("");
+  const [stuck, setStuck] = useState(false);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setStuck(!entry.isIntersecting),
+      { threshold: 0 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -170,10 +190,12 @@ export default function Publications({
     value,
     label,
     count,
+    dotColor,
   }: {
     value: FilterValue;
     label: string;
     count: number;
+    dotColor?: string;
   }) => {
     const active = filter === value;
     return (
@@ -184,6 +206,13 @@ export default function Publications({
           [styles.filterChipActive]: active,
         })}
       >
+        {dotColor && (
+          <span
+            className={styles.filterDot}
+            style={{ backgroundColor: dotColor }}
+            aria-hidden="true"
+          />
+        )}
         {label} ({count})
       </button>
     );
@@ -207,7 +236,13 @@ export default function Publications({
         </p>
       </div>
 
-      <div className={styles.controlsBar} data-print-hide="true">
+      <div ref={sentinelRef} aria-hidden="true" />
+      <div
+        className={cn(styles.controlsBar, {
+          [styles.controlsBarStuck]: stuck,
+        })}
+        data-print-hide="true"
+      >
         <div className={styles.searchBar}>
           <svg
             className={styles.searchIcon}
@@ -255,21 +290,25 @@ export default function Publications({
             value="Journal"
             label={tt("filterJournal", "Journal")}
             count={counts.Journal}
+            dotColor="var(--ed-type-journal)"
           />
           <FilterChip
             value="Conference"
             label={tt("filterConf", "Conference")}
             count={counts.Conference}
+            dotColor="var(--ed-type-conference)"
           />
           <FilterChip
             value="arXiv"
             label={tt("filterArxiv", "arXiv")}
             count={counts.arXiv}
+            dotColor="var(--ed-type-arxiv)"
           />
           <FilterChip
             value="Datasets"
             label={tt("filterDatasets", "Datasets")}
             count={counts.Datasets}
+            dotColor="var(--ed-type-dataset)"
           />
         </div>
       </div>
@@ -293,7 +332,11 @@ export default function Publications({
           </div>
           <div>
             {byYear[y].map((p, i) => (
-              <Publication key={`${y}-${i}`} {...p} />
+              <Publication
+                key={`${y}-${i}`}
+                {...p}
+                onKeywordClick={(kw) => setQuery(kw)}
+              />
             ))}
           </div>
         </div>

@@ -6,8 +6,9 @@ import styles from "./Footer.module.scss";
 
 export default function Footer() {
   return (
-    <footer className={styles.container}>
-      <div className={styles.content}>
+    <footer className={styles.band}>
+      <div className={styles.container}>
+        <div className={styles.content}>
         <div className={styles.affiliation}>
           <span>Erik Novak</span>
           <span className={styles.sep} aria-hidden="true">
@@ -62,6 +63,7 @@ export default function Footer() {
           >
             <FontAwesomeIcon icon={faGithub} />
           </a>
+        </div>
         </div>
       </div>
     </footer>

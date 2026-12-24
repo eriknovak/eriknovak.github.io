@@ -7,7 +7,9 @@ import { PublicationProps } from "../../Interfaces";
 import { generateBibtex, copyToClipboard } from "../../utils/bibtex";
 import styles from "./Publication.module.scss";
 
-interface Props extends PublicationProps {}
+interface Props extends PublicationProps {
+  onKeywordClick?: (keyword: string) => void;
+}
 
 const SELF_AUTHOR_RE = /(E\.\s*Novak|Erik\s+Novak)/gi;
 
@@ -28,7 +30,7 @@ export default function Publication(props: Props) {
   const { t, ready } = useTranslation("publications");
   const [mounted, setMounted] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [showAbstract, setShowAbstract] = useState(Boolean(props.selected));
+  const [showAbstract, setShowAbstract] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -47,8 +49,10 @@ export default function Publication(props: Props) {
     doi,
     pdf,
     abstract,
+    keywords,
     thumbnail,
     selected = false,
+    onKeywordClick,
   } = props;
 
   const tt = (key: string, fallback: string) =>
@@ -74,6 +78,17 @@ export default function Publication(props: Props) {
           : type === "Dataset"
             ? tt("typeDataset", "Dataset")
             : type;
+
+  const typeClass =
+    type === "Journal"
+      ? styles.typeJournal
+      : type === "Conference"
+        ? styles.typeConference
+        : type === "arXiv"
+          ? styles.typeArxiv
+          : type === "Dataset"
+            ? styles.typeDataset
+            : undefined;
 
   const paperHref = pdf || url;
   const firstPage = thumbnail && (
@@ -103,6 +118,9 @@ export default function Publication(props: Props) {
           <span className={styles.thumb}>{firstPage}</span>
         ))}
       <div>
+        {typeLabel && (
+          <span className={cn(styles.typeBadge, typeClass)}>{typeLabel}</span>
+        )}
         <div className={styles.title}>
           {url ? (
             <a
@@ -122,8 +140,27 @@ export default function Publication(props: Props) {
           <em>{reference}</em>
           {volume ? `, ${volume}${number ? `(${number})` : ""}` : ""}
           {location ? `, ${location}` : ""}, {year}
-          {typeLabel ? ` · ${typeLabel}` : ""}
         </div>
+        {keywords && keywords.length > 0 && (
+          <div className={styles.keywords}>
+            {keywords.map((kw) =>
+              onKeywordClick ? (
+                <button
+                  key={kw}
+                  type="button"
+                  onClick={() => onKeywordClick(kw)}
+                  className={cn(styles.keyword, styles.keywordInteractive)}
+                >
+                  {kw}
+                </button>
+              ) : (
+                <span key={kw} className={styles.keyword}>
+                  {kw}
+                </span>
+              ),
+            )}
+          </div>
+        )}
         <div className={styles.actions} data-print-hide="true">
           {doi && (
             <a
