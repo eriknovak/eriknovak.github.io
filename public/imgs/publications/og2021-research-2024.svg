@@ -1,0 +1,45 @@
+<svg viewBox="0 0 176 234" width="176" height="234" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OG2021 research visual data card">
+  <rect width="176" height="234" fill="#ffffff"/>
+  <rect width="176" height="7" fill="#5e448a"/>
+  <text x="12" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#78716c">CLARIN.SI</text>
+  <rect x="124" y="14" width="40" height="15" rx="3" fill="#f3effa" stroke="#d9cee8" stroke-width="1"/>
+  <text x="144" y="24.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#5e448a">CSV</text>
+
+  <!-- Center stage: filled cluster halos with full-text document tiles -->
+  <rect x="12" y="36" width="152" height="114" rx="5" fill="#f6f3fa" stroke="#dfd5ec" stroke-width="1"/>
+  <circle cx="53" cy="72" r="25" fill="#5e448a" opacity="0.12"/>
+  <rect x="35" y="55" width="17" height="13" rx="2" fill="#ffffff" stroke="#1a4b8c" stroke-width="1.4"/>
+  <line x1="38" y1="60" x2="49" y2="60" stroke="#44403c" stroke-width="1.3"/>
+  <line x1="38" y1="64" x2="46" y2="64" stroke="#a8a29e" stroke-width="1.3"/>
+  <rect x="55" y="58" width="17" height="13" rx="2" fill="#ffffff" stroke="#236347" stroke-width="1.4"/>
+  <line x1="58" y1="63" x2="69" y2="63" stroke="#44403c" stroke-width="1.3"/>
+  <line x1="58" y1="67" x2="66" y2="67" stroke="#a8a29e" stroke-width="1.3"/>
+  <rect x="44" y="75" width="17" height="13" rx="2" fill="#ffffff" stroke="#9a4724" stroke-width="1.4"/>
+  <line x1="47" y1="80" x2="58" y2="80" stroke="#44403c" stroke-width="1.3"/>
+  <line x1="47" y1="84" x2="55" y2="84" stroke="#a8a29e" stroke-width="1.3"/>
+
+  <circle cx="124" cy="69" r="22" fill="#5e448a" opacity="0.12"/>
+  <rect x="108" y="55" width="16" height="12" rx="2" fill="#ffffff" stroke="#9a4724" stroke-width="1.4"/>
+  <line x1="111" y1="59.5" x2="121" y2="59.5" stroke="#44403c" stroke-width="1.2"/>
+  <line x1="111" y1="63.5" x2="119" y2="63.5" stroke="#a8a29e" stroke-width="1.2"/>
+  <rect x="126" y="64" width="16" height="12" rx="2" fill="#ffffff" stroke="#1a4b8c" stroke-width="1.4"/>
+  <line x1="129" y1="68.5" x2="139" y2="68.5" stroke="#44403c" stroke-width="1.2"/>
+  <line x1="129" y1="72.5" x2="137" y2="72.5" stroke="#a8a29e" stroke-width="1.2"/>
+
+  <circle cx="72" cy="118" r="21" fill="#5e448a" opacity="0.12"/>
+  <rect x="57" y="106" width="16" height="12" rx="2" fill="#ffffff" stroke="#5e448a" stroke-width="1.4"/>
+  <line x1="60" y1="110.5" x2="70" y2="110.5" stroke="#44403c" stroke-width="1.2"/>
+  <line x1="60" y1="114.5" x2="68" y2="114.5" stroke="#a8a29e" stroke-width="1.2"/>
+  <rect x="75" y="114" width="16" height="12" rx="2" fill="#ffffff" stroke="#236347" stroke-width="1.4"/>
+  <line x1="78" y1="118.5" x2="88" y2="118.5" stroke="#44403c" stroke-width="1.2"/>
+  <line x1="78" y1="122.5" x2="86" y2="122.5" stroke="#a8a29e" stroke-width="1.2"/>
+
+  <rect x="97" y="128" width="60" height="16" rx="8" fill="#5e448a"/>
+  <text x="127" y="139" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="0.4" fill="#ffffff">RESEARCH</text>
+
+  <!-- Identity footer -->
+  <line x1="12" y1="162" x2="164" y2="162" stroke="#e6e0d5" stroke-width="1"/>
+  <text x="12" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#1c1917">OG2021</text>
+  <text x="12" y="199" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#5e448a">Full text · Academic</text>
+  <text x="12" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#78716c">10.9k news · 9 langs</text>
+</svg>

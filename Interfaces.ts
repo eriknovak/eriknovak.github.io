@@ -1,11 +1,11 @@
 export interface PublicationProps {
   /**
-   * Stable identifier for the publication. A first-page image placed at
-   * public/imgs/publications/<id>.png is picked up automatically at build
-   * time (see scripts/generate-publication-thumbnails.mjs).
+   * Stable identifier for the publication. A thumbnail image placed at
+   * public/imgs/publications/<id>.{png,svg} is picked up automatically at build
+   * time (PNG first-pages for papers, SVG data cards for datasets).
    */
   id?: string;
-  /** Resolved at build time; path to the first-page image if one exists. */
+  /** Resolved at build time; path to the thumbnail image if one exists. */
   thumbnail?: string;
   /**
    * Featured paper: rendered with a larger first-page image, larger title,

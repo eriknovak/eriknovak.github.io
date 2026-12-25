@@ -18,6 +18,7 @@
   "downloadPdf": "Download PDF",
   "pdf": "PDF",
   "openPaper": "Open paper",
+  "openDataset": "Open dataset",
   "selected": "Selected",
   "searchPlaceholder": "Search by title, author, venue, keyword or abstract",
   "searchLabel": "Search publications",

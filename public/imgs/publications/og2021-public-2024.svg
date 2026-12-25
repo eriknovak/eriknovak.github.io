@@ -1,0 +1,37 @@
+<svg viewBox="0 0 176 234" width="176" height="234" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OG2021 public visual data card">
+  <rect width="176" height="234" fill="#ffffff"/>
+  <rect width="176" height="7" fill="#5e448a"/>
+  <text x="12" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#78716c">CLARIN.SI</text>
+  <rect x="124" y="14" width="40" height="15" rx="3" fill="#f3effa" stroke="#d9cee8" stroke-width="1"/>
+  <text x="144" y="24.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#5e448a">CSV</text>
+
+  <!-- Center stage: clustered hollow rings (metadata only, no full text) -->
+  <rect x="12" y="36" width="152" height="114" rx="5" fill="#faf8f5" stroke="#ece6df" stroke-width="1"/>
+  <circle cx="54" cy="72" r="24" fill="none" stroke="#5e448a" stroke-width="1.2" stroke-dasharray="3.5 2.5" opacity="0.55"/>
+  <circle cx="44" cy="64" r="5" fill="#ffffff" stroke="#1a4b8c" stroke-width="2"/>
+  <circle cx="63" cy="67" r="5" fill="#ffffff" stroke="#236347" stroke-width="2"/>
+  <circle cx="51" cy="82" r="5" fill="#ffffff" stroke="#9a4724" stroke-width="2"/>
+  <circle cx="65" cy="81" r="4" fill="#ffffff" stroke="#5e448a" stroke-width="2"/>
+
+  <circle cx="122" cy="68" r="21" fill="none" stroke="#5e448a" stroke-width="1.2" stroke-dasharray="3.5 2.5" opacity="0.55"/>
+  <circle cx="114" cy="62" r="5" fill="#ffffff" stroke="#9a4724" stroke-width="2"/>
+  <circle cx="131" cy="64" r="4.5" fill="#ffffff" stroke="#1a4b8c" stroke-width="2"/>
+  <circle cx="122" cy="78" r="5" fill="#ffffff" stroke="#236347" stroke-width="2"/>
+
+  <circle cx="86" cy="116" r="22" fill="none" stroke="#5e448a" stroke-width="1.2" stroke-dasharray="3.5 2.5" opacity="0.55"/>
+  <circle cx="76" cy="112" r="5" fill="#ffffff" stroke="#5e448a" stroke-width="2"/>
+  <circle cx="95" cy="110" r="5" fill="#ffffff" stroke="#1a4b8c" stroke-width="2"/>
+  <circle cx="86" cy="126" r="4.5" fill="#ffffff" stroke="#b07a1c" stroke-width="2"/>
+
+  <line x1="74" y1="74" x2="101" y2="70" stroke="#c8bfd6" stroke-width="1" stroke-dasharray="2 2"/>
+  <line x1="66" y1="92" x2="76" y2="101" stroke="#c8bfd6" stroke-width="1" stroke-dasharray="2 2"/>
+
+  <rect x="108" y="128" width="49" height="16" rx="8" fill="#ffffff" stroke="#5e448a" stroke-width="1.2"/>
+  <text x="132.5" y="139" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="8.2" font-weight="700" letter-spacing="0.4" fill="#5e448a">PUBLIC</text>
+
+  <!-- Identity footer -->
+  <line x1="12" y1="162" x2="164" y2="162" stroke="#e6e0d5" stroke-width="1"/>
+  <text x="12" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#1c1917">OG2021</text>
+  <text x="12" y="199" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#5e448a">Public · CC BY-NC-ND</text>
+  <text x="12" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#78716c">10.9k news · 9 langs</text>
+</svg>

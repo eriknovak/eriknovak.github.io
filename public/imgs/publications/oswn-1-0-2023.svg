@@ -1,0 +1,39 @@
+<svg viewBox="0 0 176 234" width="176" height="234" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OSWN 1.0 visual data card">
+  <rect width="176" height="234" fill="#ffffff"/>
+  <rect width="176" height="7" fill="#5e448a"/>
+  <text x="12" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#78716c">CLARIN.SI</text>
+  <rect x="118" y="14" width="46" height="15" rx="3" fill="#f3effa" stroke="#d9cee8" stroke-width="1"/>
+  <text x="141" y="24.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700" fill="#5e448a">XML</text>
+
+  <!-- Center stage: synset taxonomy tree -->
+  <rect x="12" y="36" width="152" height="114" rx="5" fill="#faf8f5" stroke="#ece6df" stroke-width="1"/>
+  <path d="M88 64 L88 76 M88 76 L46 76 L46 88 M88 76 L130 76 L130 88" fill="none" stroke="#9e8fb8" stroke-width="1.6"/>
+  <path d="M46 104 L46 114 M46 114 L30 114 L30 123 M46 114 L62 114 L62 123" fill="none" stroke="#b8accb" stroke-width="1.4"/>
+  <path d="M130 104 L130 114 M130 114 L112 114 L112 123 M130 114 L148 114 L148 123" fill="none" stroke="#b8accb" stroke-width="1.4"/>
+  <line x1="69" y1="96" x2="107" y2="96" stroke="#5e448a" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
+
+  <rect x="61" y="46" width="54" height="18" rx="9" fill="#5e448a"/>
+  <text x="88" y="58.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">synset</text>
+
+  <rect x="24" y="88" width="44" height="16" rx="8" fill="#ffffff" stroke="#5e448a" stroke-width="1.6"/>
+  <circle cx="34" cy="96" r="2.5" fill="#5e448a"/>
+  <line x1="41" y1="96" x2="61" y2="96" stroke="#44403c" stroke-width="1.6" stroke-linecap="round"/>
+
+  <rect x="108" y="88" width="44" height="16" rx="8" fill="#ffffff" stroke="#5e448a" stroke-width="1.6"/>
+  <circle cx="118" cy="96" r="2.5" fill="#236347"/>
+  <line x1="125" y1="96" x2="145" y2="96" stroke="#44403c" stroke-width="1.6" stroke-linecap="round"/>
+
+  <circle cx="30" cy="129" r="6" fill="#ebe3f5" stroke="#5e448a" stroke-width="1.5"/>
+  <circle cx="62" cy="129" r="6" fill="#ebe3f5" stroke="#5e448a" stroke-width="1.5"/>
+  <circle cx="112" cy="129" r="6" fill="#e2f0e9" stroke="#236347" stroke-width="1.5"/>
+  <circle cx="148" cy="129" r="6" fill="#e2f0e9" stroke="#236347" stroke-width="1.5"/>
+
+  <rect x="136" y="44" width="21" height="15" rx="3" fill="#ffffff" stroke="#d9cee8" stroke-width="1"/>
+  <text x="146.5" y="54.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#5e448a">SL</text>
+
+  <!-- Identity footer -->
+  <line x1="12" y1="162" x2="164" y2="162" stroke="#e6e0d5" stroke-width="1"/>
+  <text x="12" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#1c1917">OSWN 1.0</text>
+  <text x="12" y="199" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#5e448a">Lexicon · CC BY-SA 4.0</text>
+  <text x="12" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#78716c">95k synsets · 165k lit.</text>
+</svg>

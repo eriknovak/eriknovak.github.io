@@ -10,14 +10,14 @@ export function getPublicationUrl(
   return pub.pdf || pub.url || undefined;
 }
 
-/** Attach the first-page image path to entries whose id has a generated PNG. */
+/** Attach the thumbnail path to entries whose id has a generated PNG or SVG. */
 export function withThumbnails<T extends PublicationProps>(
   list: T[],
-  thumbnailIds: string[],
+  thumbnails: Record<string, string>,
 ): T[] {
   return list.map((p) =>
-    p.id && thumbnailIds.includes(p.id)
-      ? { ...p, thumbnail: `${BASE_PATH}/imgs/publications/${p.id}.png` }
+    p.id && thumbnails[p.id]
+      ? { ...p, thumbnail: `${BASE_PATH}/imgs/publications/${thumbnails[p.id]}` }
       : p,
   );
 }

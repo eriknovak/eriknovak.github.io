@@ -12,7 +12,7 @@ import JOURNAL_PAPERS from "../assets/publications/journal_papers";
 import { PublicationProps } from "../Interfaces";
 
 import { withThumbnails } from "../utils/publications";
-import { getThumbnailIds } from "../utils/publications.server";
+import { getThumbnails } from "../utils/publications.server";
 import { sortByDate } from "../utils/sort";
 
 import styles from "./publications.module.scss";
@@ -96,13 +96,13 @@ function matchesQuery(p: PublicationProps, query: string) {
 }
 
 export function getStaticProps() {
-  return { props: { thumbnailIds: getThumbnailIds() } };
+  return { props: { thumbnails: getThumbnails() } };
 }
 
 export default function Publications({
-  thumbnailIds,
+  thumbnails,
 }: {
-  thumbnailIds: string[];
+  thumbnails: Record<string, string>;
 }) {
   const { t, ready } = useTranslation("publications");
   const [mounted, setMounted] = useState(false);
@@ -167,8 +167,8 @@ export default function Publications({
         : filter === "Datasets"
           ? matching.filter((p) => p.type === "Dataset")
           : matching.filter((p) => p.type === filter);
-    return withThumbnails(list, thumbnailIds);
-  }, [filter, matching, thumbnailIds]);
+    return withThumbnails(list, thumbnails);
+  }, [filter, matching, thumbnails]);
 
   const byYear = useMemo(() => {
     const groups = filtered.reduce<Record<string, PublicationProps[]>>(

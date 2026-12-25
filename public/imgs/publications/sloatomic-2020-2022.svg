@@ -1,0 +1,47 @@
+<svg viewBox="0 0 176 234" width="176" height="234" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SloATOMIC 2020 visual data card">
+  <rect width="176" height="234" fill="#ffffff"/>
+  <rect width="176" height="7" fill="#5e448a"/>
+  <text x="12" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#78716c">CLARIN.SI</text>
+  <rect x="124" y="14" width="40" height="15" rx="3" fill="#f3effa" stroke="#d9cee8" stroke-width="1"/>
+  <text x="144" y="24.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#5e448a">TSV</text>
+
+  <!-- Center stage: directed commonsense knowledge graph -->
+  <rect x="12" y="36" width="152" height="114" rx="5" fill="#faf8f5" stroke="#ece6df" stroke-width="1"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5e448a"/>
+    </marker>
+  </defs>
+  <path d="M56 76 C 72 60, 90 56, 110 56" fill="none" stroke="#5e448a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M60 85 L 110 85" fill="none" stroke="#5e448a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M56 94 C 72 110, 90 114, 110 114" fill="none" stroke="#5e448a" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="69" y="47" width="33" height="12" rx="6" fill="#f3effa"/>
+  <text x="85.5" y="55.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.2" font-weight="700" fill="#5e448a">xNeed</text>
+  <rect x="67" y="79" width="37" height="12" rx="6" fill="#f3effa"/>
+  <text x="85.5" y="87.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.2" font-weight="700" fill="#5e448a">xIntent</text>
+  <rect x="67" y="109" width="37" height="12" rx="6" fill="#f3effa"/>
+  <text x="85.5" y="117.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.2" font-weight="700" fill="#5e448a">xEffect</text>
+
+  <circle cx="40" cy="85" r="19" fill="#5e448a"/>
+  <text x="40" y="88.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">event</text>
+
+  <rect x="114" y="48" width="40" height="16" rx="8" fill="#ffffff" stroke="#1a4b8c" stroke-width="1.5"/>
+  <line x1="122" y1="56" x2="146" y2="56" stroke="#1a4b8c" stroke-width="1.6" stroke-linecap="round"/>
+
+  <rect x="114" y="77" width="40" height="16" rx="8" fill="#ffffff" stroke="#236347" stroke-width="1.5"/>
+  <line x1="122" y1="85" x2="146" y2="85" stroke="#236347" stroke-width="1.6" stroke-linecap="round"/>
+
+  <rect x="114" y="106" width="40" height="16" rx="8" fill="#ffffff" stroke="#9a4724" stroke-width="1.5"/>
+  <line x1="122" y1="114" x2="146" y2="114" stroke="#9a4724" stroke-width="1.6" stroke-linecap="round"/>
+
+  <rect x="24" y="135" width="90" height="5" rx="2.5" fill="#5e448a" opacity="0.8"/>
+  <rect x="117" y="135" width="16" height="5" rx="2.5" fill="#9a4724" opacity="0.7"/>
+  <rect x="136" y="135" width="16" height="5" rx="2.5" fill="#236347" opacity="0.7"/>
+
+  <!-- Identity footer -->
+  <line x1="12" y1="162" x2="164" y2="162" stroke="#e6e0d5" stroke-width="1"/>
+  <text x="12" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1c1917">SloATOMIC</text>
+  <text x="12" y="199" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#5e448a">Knowledge Graph · SL</text>
+  <text x="12" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#78716c">1.33M tuples · 3 splits</text>
+</svg>

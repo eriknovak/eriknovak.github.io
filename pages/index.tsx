@@ -14,7 +14,7 @@ import CONFERENCE_PAPERS from "../assets/publications/conference_papers";
 import ARXIV_PAPERS from "../assets/publications/arxiv_papers";
 
 import { withThumbnails } from "../utils/publications";
-import { getThumbnailIds } from "../utils/publications.server";
+import { getThumbnails } from "../utils/publications.server";
 import { writeSitemap } from "../utils/sitemap";
 import { sortByDate } from "../utils/sort";
 import styles from "./index.module.scss";
@@ -50,10 +50,14 @@ const SectionHeader = ({
 
 export function getStaticProps() {
   writeSitemap();
-  return { props: { thumbnailIds: getThumbnailIds() } };
+  return { props: { thumbnails: getThumbnails() } };
 }
 
-export default function Home({ thumbnailIds }: { thumbnailIds: string[] }) {
+export default function Home({
+  thumbnails,
+}: {
+  thumbnails: Record<string, string>;
+}) {
   const { t, ready } = useTranslation("home");
   const profile = useProfile();
   const [mounted, setMounted] = useState(false);
@@ -128,7 +132,7 @@ export default function Home({ thumbnailIds }: { thumbnailIds: string[] }) {
         cta={tt("seeAllPubs", "All publications")}
       />
       <div>
-        {withThumbnails(LATEST_PUBLICATIONS, thumbnailIds).map((p) => (
+        {withThumbnails(LATEST_PUBLICATIONS, thumbnails).map((p) => (
           <Publication key={p.id ?? p.title} {...p} />
         ))}
       </div>

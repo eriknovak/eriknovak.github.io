@@ -92,8 +92,15 @@ export default function Publication(props: Props) {
             : undefined;
 
   const paperHref = getPublicationUrl({ doi, pdf, url });
-  const firstPage = thumbnail && (
-    <img src={thumbnail} alt={`First page of “${title}”`} loading="lazy" />
+  const isDataset = type === "Dataset";
+  const thumbAlt = isDataset
+    ? `Data card for “${title}”`
+    : `First page of “${title}”`;
+  const thumbTitle = isDataset
+    ? tt("openDataset", "Open dataset")
+    : tt("openPaper", "Open paper");
+  const thumbImage = thumbnail && (
+    <img src={thumbnail} alt={thumbAlt} loading="lazy" />
   );
 
   return (
@@ -111,12 +118,12 @@ export default function Publication(props: Props) {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.thumb}
-            title={tt("openPaper", "Open paper")}
+            title={thumbTitle}
           >
-            {firstPage}
+            {thumbImage}
           </a>
         ) : (
-          <span className={styles.thumb}>{firstPage}</span>
+          <span className={styles.thumb}>{thumbImage}</span>
         ))}
       <div>
         {typeLabel && (

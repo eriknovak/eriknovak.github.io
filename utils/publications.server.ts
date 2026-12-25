@@ -1,21 +1,27 @@
 import fs from "fs";
 import path from "path";
 
+const THUMBNAIL_EXT_RE = /\.(png|svg)$/;
+
 /**
- * First-page images live in public/imgs/publications/<id>.png (generated via
- * scripts/generate-publication-thumbnails.mjs). Call from getStaticProps to
- * collect the ids that have one, so cards only render thumbnails that exist.
+ * Thumbnail images live in public/imgs/publications/<id>.{png,svg} (first-page
+ * PNGs for papers, visual data card SVGs for datasets). Call from
+ * getStaticProps to map each id to its filename so cards only render
+ * thumbnails that exist.
  * Server-only: keep this import inside getStaticProps usage.
  */
-export function getThumbnailIds(): string[] {
+export function getThumbnails(): Record<string, string> {
   const dir = path.join(process.cwd(), "public", "imgs", "publications");
   try {
-    return fs
-      .readdirSync(dir)
-      .filter((f) => f.endsWith(".png"))
-      .map((f) => f.replace(/\.png$/, ""));
+    const map: Record<string, string> = {};
+    for (const file of fs.readdirSync(dir).sort()) {
+      if (!THUMBNAIL_EXT_RE.test(file)) continue;
+      const id = file.replace(THUMBNAIL_EXT_RE, "");
+      map[id] = file;
+    }
+    return map;
   } catch {
     // Directory may not exist yet; render without thumbnails.
-    return [];
+    return {};
   }
 }

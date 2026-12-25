@@ -37,10 +37,11 @@ Pages import these data files and render them using components. No backend or CM
 
 ### Publication thumbnails
 
-Each publication entry has a stable `id`. A first-page image at
-`public/imgs/publications/<id>.png` is picked up automatically at build time
-(via `getStaticProps` in `pages/publications.tsx`) and rendered in the
-publication card. Generate images with `npm run thumbnails` (requires
+Each publication entry has a stable `id`. A thumbnail image at
+`public/imgs/publications/<id>.{png,svg}` is picked up automatically at build
+time (via `getStaticProps` in `pages/publications.tsx`) and rendered in the
+publication card: first-page PNGs for papers and visual data card SVGs for
+datasets. Generate paper PNGs with `npm run thumbnails` (requires
 poppler's `pdftoppm`); for paywalled papers or unpublished posters run
 `node scripts/generate-publication-thumbnails.mjs <id> <path-to.pdf>` with a
 manually downloaded PDF.
