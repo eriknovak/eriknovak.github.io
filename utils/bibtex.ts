@@ -1,4 +1,5 @@
 import { PublicationProps } from "../Interfaces";
+import { getPublicationUrl } from "./publications";
 
 /** "E." or "Ž." — a single uppercase letter followed by a period. */
 const isInitial = (t: string) =>
@@ -85,7 +86,7 @@ export function generateBibtex(pub: PublicationProps): string {
     ["year", String(pub.year)],
     ["address", pub.location || undefined],
     ["doi", pub.doi],
-    ["url", pub.url],
+    ["url", getPublicationUrl(pub)],
     ["keywords", pub.keywords?.length ? pub.keywords.join(", ") : undefined],
   );
 
