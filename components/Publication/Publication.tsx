@@ -5,6 +5,7 @@ import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import cn from "classnames";
 import { PublicationProps } from "../../Interfaces";
 import { generateBibtex, copyToClipboard } from "../../utils/bibtex";
+import { getPublicationUrl } from "../../utils/publications";
 import styles from "./Publication.module.scss";
 
 interface Props extends PublicationProps {
@@ -90,7 +91,7 @@ export default function Publication(props: Props) {
             ? styles.typeDataset
             : undefined;
 
-  const paperHref = pdf || url;
+  const paperHref = getPublicationUrl({ doi, pdf, url });
   const firstPage = thumbnail && (
     <img src={thumbnail} alt={`First page of “${title}”`} loading="lazy" />
   );
@@ -122,9 +123,9 @@ export default function Publication(props: Props) {
           <span className={cn(styles.typeBadge, typeClass)}>{typeLabel}</span>
         )}
         <div className={styles.title}>
-          {url ? (
+          {paperHref ? (
             <a
-              href={url}
+              href={paperHref}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.titleLink}
@@ -162,9 +163,9 @@ export default function Publication(props: Props) {
           </div>
         )}
         <div className={styles.actions} data-print-hide="true">
-          {doi && (
+          {doi ? (
             <a
-              href={`https://doi.org/${doi}`}
+              href={paperHref}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.action}
@@ -172,17 +173,18 @@ export default function Publication(props: Props) {
             >
               DOI
             </a>
-          )}
-          {pdf && (
-            <a
-              href={pdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.action}
-              title={tt("downloadPdf", "Download PDF")}
-            >
-              {tt("pdf", "PDF")}
-            </a>
+          ) : (
+            pdf && (
+              <a
+                href={pdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.action}
+                title={tt("downloadPdf", "Download PDF")}
+              >
+                {tt("pdf", "PDF")}
+              </a>
+            )
           )}
           <button
             type="button"
